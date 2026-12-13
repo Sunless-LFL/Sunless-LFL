@@ -1,15 +1,16 @@
-<img width="100%" src="assets/sunless.svg" alt="Sunless, detection engineering and systems">
+<img width="100%" src="assets/no-light/hero.svg" alt="Sunless. Detection engineering. Systems and signals.">
 
-I’m **Sunless**, a fourth-year computer engineering student at EMSI in Morocco. I’m interested in the gap between an event and a useful alert. My projects explore what a log can tell us, what a process snapshot misses, and how to test both.
+I’m **Sunless**, a computer engineering student working on detection, log analysis, and Windows systems. I’m looking for a cybersecurity internship in summer 2027.
 
-**Looking for a two-month cybersecurity internship in summer 2027.**
+## 01 / Selected work
 
-## Selected work
+<a href="https://github.com/Sunless-LFL/nullbyte"><img width="100%" src="assets/no-light/nullbyte.svg" alt="Nullbyte: Python log analysis"></a>
 
-<a href="https://github.com/Sunless-LFL/nullbyte"><img width="49%" src="assets/nullbyte.svg" alt="Nullbyte · Python log analysis"></a>
-<a href="https://github.com/Sunless-LFL/win32-process-monitor."><img width="49%" src="assets/win32.svg" alt="Win32 Process Monitor · C++"></a>
-<a href="https://github.com/Sunless-LFL/FitCoach-Android"><img width="49%" src="assets/fitcoach.svg" alt="FitCoach · Android team project"></a>
-<a href="https://github.com/Sunless-LFL/carpooling"><img width="49%" src="assets/rides.svg" alt="Sunless Express · Laravel"></a>
+<a href="https://github.com/Sunless-LFL/win32-process-monitor."><img width="100%" src="assets/no-light/win32.svg" alt="Win32 Process Monitor: compare Windows process snapshots"></a>
+
+<a href="https://github.com/Sunless-LFL/FitCoach-Android"><img width="100%" src="assets/no-light/fitcoach.svg" alt="FitCoach Android: team workout app"></a>
+
+<a href="https://github.com/Sunless-LFL/carpooling"><img width="100%" src="assets/no-light/rides.svg" alt="Sunless Express: Laravel booking flow"></a>
 
 **Start with [Nullbyte](https://github.com/Sunless-LFL/nullbyte/pull/1).** Twelve synthetic SSH failures produce one finding. Run the sample with `--offline` to keep IP addresses local even when a configuration file enables lookups.
 
@@ -19,23 +20,12 @@ I’m **Sunless**, a fourth-year computer engineering student at EMSI in Morocco
 
 **Open-source contribution** · I contributed [Docker Compose configuration](https://github.com/Sunless-LFL/ReConan/commit/c865f06936e984420c4ecd2e1e137aacb94ba10b) to my fork of [SBAI-Youness/ReConan](https://github.com/SBAI-Youness/ReConan).
 
-## Engineering milestones
+## 02 / Verified work
 
-<img width="100%" src="assets/evidence.svg" alt="115 Nullbyte tests on three Python versions and 216 Android workout prescriptions checked">
+[115 Nullbyte tests across three Python versions](https://github.com/Sunless-LFL/nullbyte/actions/runs/49160268266) · [216 Android workout prescriptions checked](https://github.com/Sunless-LFL/FitCoach-Android/pull/2)
 
-[115 Nullbyte tests across three Python versions](https://github.com/Sunless-LFL/nullbyte/actions/runs/49160268266) · [216 workout prescriptions checked](https://github.com/Sunless-LFL/FitCoach-Android/pull/2) · December 2026
+**Stack:** Python · C++17 · Java · PHP · SQLite · GitHub Actions
 
-| Area | Tools I use |
-| --- | --- |
-| Detection and analysis | Python, pytest, SQLite, structured logs |
-| Windows systems | C++17, Tool Help, CMake |
-| Applications | Java, Android XML, PHP, Laravel |
-| Delivery | Git, GitHub Actions, Docker Compose |
+## 03 / Activity
 
-## GitHub activity
-
-<img width="100%" src="assets/activity.svg" alt="GitHub contribution calendar and public non-fork repository totals">
-
-The animated snake traces the calendar grid. Brighter squares indicate more contributions. GitHub supplies the daily counts. Repository and star totals exclude forks.
-
-[Repository health](HEALTH.md) · [Maintenance roadmap](ROADMAP.md) · [How the calendar is built](scripts/activity.py)
+[Contribution calendar](assets/activity.svg) · [Repository health](HEALTH.md) · [Maintenance roadmap](ROADMAP.md)
