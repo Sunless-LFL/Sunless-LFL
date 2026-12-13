@@ -2,7 +2,9 @@
 
 Scans README.md, plates/ and data/. Forbidden words are stored only as salted
 SHA-256 prefixes, so this file does not republish them. Any e-mail address
-fails as well. Run: python scripts/check_identity.py
+fails as well, and so does any statement of study year or academic period,
+except the one approved line: "IV / Computer Engineering".
+Run: python scripts/check_identity.py
 """
 import hashlib
 import re
@@ -26,12 +28,27 @@ FORBIDDEN = {
     "aa97d772984998a5acbb",
 }
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+# The single approved study reference. Matched case-insensitively and removed
+# before the academic checks run, so it is allowed exactly in this form.
+APPROVED = re.compile(r"\bIV\s*/\s*Computer\s+Engineering\b", re.I)
+ACADEMIC = [
+    re.compile(r"\b(?:[1-6](?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth|final)[\s-]*(?:year|yr)\b", re.I),
+    re.compile(r"\b(?:year|yr|semester|level)\s*[1-6]\b", re.I),
+    re.compile(r"\b[1-6]\s*(?:e|è|ème|eme)\s*ann[ée]e\b", re.I),
+    re.compile(r"\b(?:I|II|III|IV|V|VI)\s*/\s*\w+\s+(?:engineering|science|studies)\b", re.I),
+    re.compile(r"\b(?:computer|software|electrical)\s+engineering\b", re.I),
+    re.compile(r"\b(?:student|undergraduate|internship|intern|promo(?:tion)?\s+20\d\d)\b", re.I),
+    re.compile(r"\b20\d\d\s*[-–/]\s*20\d\d\b"),
+]
 
 
 def problems():
     files = [ROOT / "README.md", *sorted((ROOT / "plates").rglob("*.svg")), *sorted((ROOT / "data").glob("*.json"))]
     for path in files:
         content = path.read_text(encoding="utf-8")
+        for pattern in ACADEMIC:
+            if pattern.search(APPROVED.sub(" ", content)):
+                yield f"{path.relative_to(ROOT)}: study period or year ({pattern.pattern[:24]}…)"
         for match in EMAIL.findall(content):
             if not match.endswith(("w3.org", "users.noreply.github.com")):
                 yield f"{path.relative_to(ROOT)}: e-mail address"

@@ -1,36 +1,20 @@
-<picture><source media="(max-width: 700px)" srcset="plates/m/i-field.svg"><img width="100%" src="plates/i-field.svg" alt="SUNLESS. The word appears only as gaps in a field of fine horizontal lines. Observe. Understand. Detect."></picture>
+<picture><source media="(max-width: 700px)" srcset="plates/m/i-opening.svg"><img width="100%" src="plates/i-opening.svg" alt="The SUNLESS seal: a circle implied only by rotating tangent lines, cut by a horizon. Below it the word SUNLESS appears as gaps in a field of fine lines. IV / Computer Engineering. Security, systems, detection. There is order in the unseen."></picture>
 
-<br>
+<a href="https://github.com/Sunless-LFL/nullbyte"><picture><source media="(max-width: 700px)" srcset="plates/m/ii-signal.svg"><img width="100%" src="plates/ii-signal.svg" alt="Nullbyte, a security log analysis CLI in Python. Dial: one real run on its four synthetic sample logs, 265 entries, 22 findings (critical 14 · high 4 · medium 4). 126 automated tests. Local by default; Geo-IP opt-in."></picture></a>
 
-<a href="https://github.com/Sunless-LFL/nullbyte"><picture><source media="(max-width: 700px)" srcset="plates/m/ii-nullbyte.svg"><img width="100%" src="plates/ii-nullbyte.svg" alt="Nullbyte. Timeline of 265 entries from four synthetic sample logs, one track per file, and the 22 findings they produced: 14 critical, 4 high, 4 medium. 126 tests."></picture></a>
+<a href="https://github.com/Sunless-LFL/win32-process-monitor"><picture><source media="(max-width: 700px)" srcset="plates/m/iii-watcher.svg"><img width="100%" src="plates/iii-watcher.svg" alt="Win32 Process Monitor in C++17. Rule 01 links 7 document readers to 8 shells and script hosts, 56 pairs; snapshots every 2 seconds; 9 rule checks. SumatraPDF.exe to cmd.exe is highlighted: CI reproduces it live on Windows."></picture></a>
 
-**[Nullbyte](https://github.com/Sunless-LFL/nullbyte)**  ·  Python<br>
-Reads web, SSH, syslog and Windows logs and flags brute force, injection, scanners and privilege escalation. Nothing leaves the machine unless you opt in.<br>
-<sub>Plate II is its unedited run on the bundled synthetic logs.</sub>
+<a href="https://github.com/Sunless-LFL/password-security-analysis-tool"><picture><source media="(max-width: 700px)" srcset="plates/m/iv-cipher.svg"><img width="100%" src="plates/iv-cipher.svg" alt="Password Security Analysis Tool in C++: exhaustive search over 26 lowercase symbols up to length 5 (12,356,630 candidates), compared by SHA-256. Five dials turn like the enumeration. sha256 of 'umbra' is a2659b7e6b802fa73ad76ac67648d91704a0411e8b1c3c37ade9bced870d40a6; it is candidate 9,826,805. Dictionary phase in development."></picture></a>
 
-<br>
+<picture><source media="(max-width: 700px)" srcset="plates/m/vi-eidolon.svg"><img width="100%" src="plates/vi-eidolon.svg" alt="An encrypted transmission. Silver particles drift together into an impossible triangle and apart again. EIDOLON. Project / III. Status: in development. XII.MMXXVI. Every action leaves a ghost."></picture>
 
-<a href="https://github.com/Sunless-LFL/win32-process-monitor"><picture><source media="(max-width: 700px)" srcset="plates/m/iii-win32.svg"><img width="100%" src="plates/iii-win32.svg" alt="Win32 Process Monitor. Rule 01 links 7 document readers to 8 shells and script hosts, 56 pairs. SumatraPDF.exe to cmd.exe is highlighted: CI reproduces it with a harmless helper."></picture></a>
+<picture><source media="(max-width: 700px)" srcset="plates/m/v-archive.svg"><img width="100%" src="plates/v-archive.svg" alt="Other engineering works."></picture>
+<a href="https://github.com/Sunless-LFL/FitCoach-Android"><picture><source media="(max-width: 700px)" srcset="plates/m/v-fitcoach-android.svg"><img width="100%" src="plates/v-fitcoach-android.svg" alt="Fitcoach-Android: Guided workouts on Android. JAVA · XML. TEAM PROJECT"></picture></a>
+<a href="https://github.com/Sunless-LFL/carpooling"><picture><source media="(max-width: 700px)" srcset="plates/m/v-carpooling.svg"><img width="100%" src="plates/v-carpooling.svg" alt="Carpooling: Trip search and atomic seat booking. PHP · LARAVEL."></picture></a>
+<a href="https://github.com/Sunless-LFL/ReConan"><picture><source media="(max-width: 700px)" srcset="plates/m/v-reconan.svg"><img width="100%" src="plates/v-reconan.svg" alt="Reconan: OSINT platform · contributed the Docker Compose setup. JAVA. FORK OF SBAI-YOUNESS/RECONAN"></picture></a>
 
-**[Win32 Process Monitor](https://github.com/Sunless-LFL/win32-process-monitor)**  ·  C++17, Win32 API<br>
-Compares process snapshots and raises an alert when a document reader starts a shell or script host.<br>
-<sub>The rule is tested on Linux; on a Windows runner, CI starts the highlighted pair and requires the alert.</sub>
+<picture><source media="(max-width: 700px)" srcset="plates/m/vii-chronicle.svg"><img width="100%" src="plates/vii-chronicle.svg" alt="Public GitHub activity over the last year drawn as a constellation: one point per day on seven weekday rings, active days as stars, with the latest public events. Refreshed daily from the GitHub API."></picture>
 
-<br>
+<picture><source media="(max-width: 700px)" srcset="plates/m/viii-chamber.svg"><img width="100%" src="plates/viii-chamber.svg" alt="VI, The Chamber: a puzzle that changes every week. One dial per letter. Read each hand on the letter wheel of the Cipher plate, a at the top, clockwise, then turn it back by the dial's numeral. The plate shows the first eight hex digits of sha256 of the answer."></picture>
 
-<sub>ARCHIVE</sub>
-
-[password-security-analysis-tool](https://github.com/Sunless-LFL/password-security-analysis-tool)  ·  C++  ·  timed exhaustive search and SHA-256 hash analysis; dictionary phase in progress<br>
-[FitCoach-Android](https://github.com/Sunless-LFL/FitCoach-Android)  ·  Java  ·  guided workouts on Android, team project<br>
-[carpooling](https://github.com/Sunless-LFL/carpooling)  ·  PHP, Laravel  ·  trip search and seat booking<br>
-[ReConan](https://github.com/Sunless-LFL/ReConan)  ·  Java  ·  fork of [SBAI-Youness/ReConan](https://github.com/SBAI-Youness/ReConan), an OSINT platform; contributed its [Docker Compose setup](https://github.com/Sunless-LFL/ReConan/commit/c865f06936e984420c4ecd2e1e137aacb94ba10b)
-
-<br>
-
-<picture><source media="(max-width: 700px)" srcset="plates/m/v-activity.svg"><img width="100%" src="plates/v-activity.svg" alt="Public GitHub activity over the last year, one needle per active day, with the latest public events. Refreshed daily from the GitHub API."></picture>
-
-<br>
-
-<picture><source media="(max-width: 700px)" srcset="plates/m/vi-close.svg"><img width="100%" src="plates/vi-close.svg" alt="Nothing escapes the signal. Twenty-five faint lines converge into one line that ends in the word SUNLESS."></picture>
-
-<sub>Every figure on this page is generated from source: [how the plates are made](scripts/plates.py).</sub>
+<a href="https://github.com/Sunless-LFL/Sunless-LFL/tree/main/scripts"><picture><source media="(max-width: 700px)" srcset="plates/m/ix-closing.svg"><img width="100%" src="plates/ix-closing.svg" alt="The field of lines from the opening converges and becomes the horizon of the SUNLESS seal. Nothing escapes the signal."></picture></a>
