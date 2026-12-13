@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="172" viewBox="0 0 760 172">
+<title>Intervals and a return ticket</title>
+<defs><pattern id="cut" width="6" height="6" patternTransform="rotate(30)" patternUnits="userSpaceOnUse"><path d="M0 0V6" stroke="#e9e3d6" stroke-width="2"/></pattern></defs>
+<rect width="760" height="172" fill="#101110"/>
+<g stroke="#e9e3d6" stroke-width="1.6" fill="none">
+<path d="M380 22V150" stroke="#595954"/>
+<path d="M42 116v-64h24v64Z" fill="url(#cut)"/><path d="M86 116v-64h24v64Z" fill="url(#cut)"/><path d="M130 116v-64h24v64Z" fill="url(#cut)"/><path d="M174 116v-64h24v64Z" fill="url(#cut)"/><path d="M218 116v-64h24v64Z" fill="#ff5929"/><path d="M262 116v-64h24v64Z" fill="url(#cut)"/><path d="M306 116v-64h24v64Z" fill="url(#cut)"/>
+<path d="M33 126H343M33 42H343" stroke-dasharray="2 5"/>
+<g transform="translate(572 86) rotate(-9)">
+<path d="M-119 -45H119V-9a9 9 0 0 0 0 18V45H-119V9a9 9 0 0 0 0 -18Z" fill="#f4edde"/>
+<path d="M58 -45V45" stroke="#101110" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M-98 -23H-60M-98 -13H-23M-98 20H31" stroke="#101110" stroke-width="4"/>
+<path d="M-10 -18H33M21 -29L33 -18L21 -7" stroke="#ed4e1b" stroke-width="5"/>
+<path d="M73 -28v56" stroke="#101110" stroke-width="1"/><path d="M77 -28v56" stroke="#101110" stroke-width="2"/><path d="M83 -28v56" stroke="#101110" stroke-width="3"/><path d="M88 -28v56" stroke="#101110" stroke-width="1"/><path d="M95 -28v56" stroke="#101110" stroke-width="2"/><path d="M102 -28v56" stroke="#101110" stroke-width="3"/><path d="M106 -28v56" stroke="#101110" stroke-width="1"/>
+</g></g></svg>

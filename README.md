@@ -1,41 +1,25 @@
-<img width="100%" src="assets/sunless.svg" alt="Sunless, detection engineering and systems">
+<img width="100%" src="plates/records.svg" alt="Sunless. Software and defensive detection. Twelve paper records threaded together into one finding.">
 
-I’m **Sunless**, a fourth-year computer engineering student at EMSI in Morocco. I’m interested in the gap between an event and a useful alert. My projects explore what a log can tell us, what a process snapshot misses, and how to test both.
+I’m **Sunless**, a computer engineering student in Morocco. I build software that makes it easier to see what happened, especially when the same event shows up more than once.
 
-**Looking for a two-month cybersecurity internship in summer 2027.**
+### Twelve lines in an SSH log
 
-## Selected work
+[**Nullbyte**](https://github.com/Sunless-LFL/nullbyte) · Python
 
-<a href="https://github.com/Sunless-LFL/nullbyte"><img width="49%" src="assets/nullbyte.svg" alt="Nullbyte · Python log analysis"></a>
-<a href="https://github.com/Sunless-LFL/win32-process-monitor."><img width="49%" src="assets/win32.svg" alt="Win32 Process Monitor · C++"></a>
-<a href="https://github.com/Sunless-LFL/FitCoach-Android"><img width="49%" src="assets/fitcoach.svg" alt="FitCoach · Android team project"></a>
-<a href="https://github.com/Sunless-LFL/carpooling"><img width="49%" src="assets/rides.svg" alt="Sunless Express · Laravel"></a>
+The cover illustrates a [synthetic log](https://github.com/Sunless-LFL/nullbyte/blob/f6e2831027ad188daf3dcc2b5007ea6a31dbb1b6/sample_logs/auth.log). The same address appears in twelve failed sign-ins over eleven seconds. Nullbyte groups the burst into **one high-severity finding**. That’s a reason to investigate. The log alone can’t tell us whether anyone got in.
 
-**Start with [Nullbyte](https://github.com/Sunless-LFL/nullbyte/pull/1).** Twelve synthetic SSH failures produce one finding. Run the sample with `--offline` to keep IP addresses local even when a configuration file enables lookups.
+[Read the offline test](https://github.com/Sunless-LFL/nullbyte/blob/f6e2831027ad188daf3dcc2b5007ea6a31dbb1b6/tests/test_privacy.py) · [See the packaging checks](https://github.com/Sunless-LFL/nullbyte/actions/runs/49160268266)
 
-[Win32 Process Monitor](https://github.com/Sunless-LFL/win32-process-monitor./pull/1) is an experimental extension of work shared with XelVision. The synthetic rules are tested. Live execution is on hold for security review. [FitCoach](https://github.com/Sunless-LFL/FitCoach-Android) is a team project. Its catalogue check validates each exercise before the emulator tests run.
+<img width="100%" src="plates/intervals.svg" alt="Two studies in state changes. A sequence of exercise intervals and a single ticket stub.">
 
-[Sunless Express](https://github.com/Sunless-LFL/carpooling/pull/1) uses a database transaction to reserve the final seat. The test follows a booking through a rejected second request, a refund and a repeated cancellation.
+### What should stay true?
 
-**Open-source contribution** · I contributed [Docker Compose configuration](https://github.com/Sunless-LFL/ReConan/commit/c865f06936e984420c4ecd2e1e137aacb94ba10b) to my fork of [SBAI-Youness/ReConan](https://github.com/SBAI-Youness/ReConan).
+**[FitCoach](https://github.com/Sunless-LFL/FitCoach-Android)**　Java / Android  
+Rotate the phone mid-workout. The exercises you checked should still be checked. Our team’s [emulator test](https://github.com/Sunless-LFL/FitCoach-Android/blob/9f617b148d60f8c4b7dcb72d16c7f940de1b2343/docs/android_smoke.py) follows that interaction through the session.
 
-## Engineering milestones
+**[Sunless Express](https://github.com/Sunless-LFL/carpooling)**　PHP / Laravel  
+One seat remains. A passenger books it, cancels, then cancels again. The [reservation test](https://github.com/Sunless-LFL/carpooling/blob/c74e7a94add0c20925c9696e11256fc730e9a961/tests/Feature/BookingTest.php) checks that the trip gets exactly one seat back.
 
-<img width="100%" src="assets/evidence.svg" alt="115 Nullbyte tests on three Python versions and 216 Android workout prescriptions checked">
+---
 
-[115 Nullbyte tests across three Python versions](https://github.com/Sunless-LFL/nullbyte/actions/runs/49160268266) · [216 workout prescriptions checked](https://github.com/Sunless-LFL/FitCoach-Android/pull/2) · December 2026
-
-| Area | Tools I use |
-| --- | --- |
-| Detection and analysis | Python, pytest, SQLite, structured logs |
-| Windows systems | C++17, Tool Help, CMake |
-| Applications | Java, Android XML, PHP, Laravel |
-| Delivery | Git, GitHub Actions, Docker Compose |
-
-## GitHub activity
-
-<img width="100%" src="assets/activity.svg" alt="GitHub contribution calendar and public non-fork repository totals">
-
-The animated snake traces the calendar grid. Brighter squares indicate more contributions. GitHub supplies the daily counts. Repository and star totals exclude forks.
-
-[Repository health](HEALTH.md) · [Maintenance roadmap](ROADMAP.md) · [How the calendar is built](scripts/activity.py)
+**Summer 2027** · Available for a two-month internship in defensive security or systems engineering.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 684" width="760" height="684" role="img">
+<title>Sunless — twelve records, one finding</title>
+<desc>Twelve engraved paper strips fan across a dark field. An orange thread runs through their punched holes.</desc>
+<defs>
+<linearGradient id="stock" x2="1" y2="0"><stop stop-color="#fffae9"/><stop offset=".56" stop-color="#d9d2c1"/><stop offset="1" stop-color="#bdb8ad"/></linearGradient>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V4" stroke="#343530" stroke-width=".75"/></pattern>
+<pattern id="rule" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 .5H9" stroke="#282925" stroke-width=".8"/></pattern>
+<g id="sheet">
+<path d="M-58 -125H42L58 -109V125H-58Z" stroke="#0a0b0b" stroke-width="2" fill="url(#stock)"/>
+<path d="M42 -125V-109H58M-57 -85H57M-57 84H57" fill="none" stroke="#141610" stroke-width="1.4"/>
+<path d="M-58 -85H-31V84H-58Z" fill="url(#hatch)"/>
+<path d="M-46 -71H46V-28H-46ZM-46 34H46V70H-46Z" fill="url(#rule)"/>
+<path d="M-45 -105H-23M-45 -100H-13M-45 103H-8M-45 107H-18M-45 111H-4" stroke="#141610" stroke-width="2"/>
+<path d="M24 96v18m4 -18v18m7 -18v18m3 -18v18m6 -18v18" stroke="#151611" stroke-width="2.5"/>
+<path d="M-58 -124V124" stroke="#fffbea" stroke-width="2"/>
+<path d="M-57 124H58" stroke="#fffbea" stroke-width="2"/>
+<circle r="17" fill="#121311" stroke="#fffaef" stroke-width="2"/>
+<circle r="21" stroke="#292721" stroke-width=".9" fill="none"/>
+</g>
+</defs>
+<rect width="760" height="684" fill="#101110"/>
+<g fill="#f4edde" font-family="monospace" font-size="23">
+<path d="M32 47H61M46.5 32V62M36 36L57 57M36 57L57 36" stroke="#ff5929" stroke-width="5"/>
+<text x="78" y="55" letter-spacing="1.5">SOFTWARE</text>
+<text x="728" y="55" text-anchor="end" letter-spacing="1.5">DEFENSIVE DETECTION</text>
+<path d="M32 78H728" stroke="#77766d"/>
+<text x="21" y="244" font-family="Times New Roman,Liberation Serif,serif" font-size="222" font-weight="bold" letter-spacing="-13" textLength="704" lengthAdjust="spacingAndGlyphs">Sunless</text>
+</g>
+<g transform="translate(634 404.43) rotate(33)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">12</text></g>
+<g transform="translate(587.82 389.13) rotate(21.78)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">11</text></g>
+<g transform="translate(541.64 386.81) rotate(12.27)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">10</text></g>
+<g transform="translate(495.45 398.19) rotate(5.65)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">09</text></g>
+<g transform="translate(449.27 419.68) rotate(2.17)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">08</text></g>
+<g transform="translate(403.09 444.44) rotate(1.09)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">07</text></g>
+<g transform="translate(356.91 464.62) rotate(0.91)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">06</text></g>
+<g transform="translate(310.73 473.81) rotate(-0.17)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">05</text></g>
+<g transform="translate(264.55 469.08) rotate(-3.65)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">04</text></g>
+<g transform="translate(218.36 451.95) rotate(-10.27)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">03</text></g>
+<g transform="translate(172.18 427.85) rotate(-19.78)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">02</text></g>
+<g transform="translate(126 404.43) rotate(-31)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">01</text></g>
+<path d="M0 535C54 535 64 405 126 404 L172.18 427.85 L218.36 451.95 L264.55 469.08 L310.73 473.81 L356.91 464.62 L403.09 444.44 L449.27 419.68 L495.45 398.19 L541.64 386.81 L587.82 389.13 L634 404.43 C685 404 671 522 730 522H760" fill="none" stroke="#ff5929" stroke-width="9" stroke-linejoin="round"/>
+<g fill="#151513" stroke="#ebe5d5" stroke-width="1.3"><circle cx="126" cy="404.43" r="12"/><circle cx="172.18" cy="427.85" r="12"/><circle cx="218.36" cy="451.95" r="12"/><circle cx="264.55" cy="469.08" r="12"/><circle cx="310.73" cy="473.81" r="12"/><circle cx="356.91" cy="464.62" r="12"/><circle cx="403.09" cy="444.44" r="12"/><circle cx="449.27" cy="419.68" r="12"/><circle cx="495.45" cy="398.19" r="12"/><circle cx="541.64" cy="386.81" r="12"/><circle cx="587.82" cy="389.13" r="12"/><circle cx="634" cy="404.43" r="12"/></g>
+<g fill="#ff5929"><circle cx="126" cy="404.43" r="6.5"/><circle cx="172.18" cy="427.85" r="6.5"/><circle cx="218.36" cy="451.95" r="6.5"/><circle cx="264.55" cy="469.08" r="6.5"/><circle cx="310.73" cy="473.81" r="6.5"/><circle cx="356.91" cy="464.62" r="6.5"/><circle cx="403.09" cy="444.44" r="6.5"/><circle cx="449.27" cy="419.68" r="6.5"/><circle cx="495.45" cy="398.19" r="6.5"/><circle cx="541.64" cy="386.81" r="6.5"/><circle cx="587.82" cy="389.13" r="6.5"/><circle cx="634" cy="404.43" r="6.5"/></g>
+<g fill="#f4edde" font-family="monospace" font-size="24" letter-spacing="1">
+<path d="M32 617H728" stroke="#77766d"/>
+<text x="32" y="660">12 RECORDS</text>
+<path d="M240 652H493m-12 -10l12 10 -12 10" stroke="#ff5929" fill="none" stroke-width="2"/>
+<text x="728" y="660" text-anchor="end" fill="#ff5929">01 FINDING</text>
+</g></svg>
