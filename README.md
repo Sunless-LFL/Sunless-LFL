@@ -1,12 +1,12 @@
 <img width="100%" src="plates/records.svg" alt="Sunless. Software and defensive detection. Twelve paper records threaded together into one finding.">
 
-I’m **Sunless**, a computer engineering student in Morocco. I build software that makes it easier to see what happened, especially when the same event shows up more than once.
+I’m **Sunless**, a computer engineering student in Morocco. I build tools for log analysis and test how software handles repeated events.
 
 ### Twelve lines in an SSH log
 
 [**Nullbyte**](https://github.com/Sunless-LFL/nullbyte) · Python
 
-The cover illustrates a [synthetic log](https://github.com/Sunless-LFL/nullbyte/blob/f6e2831027ad188daf3dcc2b5007ea6a31dbb1b6/sample_logs/auth.log). The same address appears in twelve failed sign-ins over eleven seconds. Nullbyte groups the burst into **one high-severity finding**. That’s a reason to investigate. The log alone can’t tell us whether anyone got in.
+The twelve slips above come from a [synthetic log](https://github.com/Sunless-LFL/nullbyte/blob/f6e2831027ad188daf3dcc2b5007ea6a31dbb1b6/sample_logs/auth.log). The same address appears in twelve failed sign-ins over eleven seconds. Nullbyte groups the burst into **one high-severity finding**. That’s a reason to investigate. Those twelve lines can’t tell us whether anyone got in.
 
 [Read the offline test](https://github.com/Sunless-LFL/nullbyte/blob/f6e2831027ad188daf3dcc2b5007ea6a31dbb1b6/tests/test_privacy.py) · [See the packaging checks](https://github.com/Sunless-LFL/nullbyte/actions/runs/49160268266)
 

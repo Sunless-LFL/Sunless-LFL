@@ -19,12 +19,12 @@
 </g>
 </defs>
 <rect width="760" height="684" fill="#101110"/>
-<g fill="#f4edde" font-family="monospace" font-size="23">
+<g fill="#f4edde" font-family="monospace" font-size="25">
 <path d="M32 47H61M46.5 32V62M36 36L57 57M36 57L57 36" stroke="#ff5929" stroke-width="5"/>
 <text x="78" y="55" letter-spacing="1.5">SOFTWARE</text>
 <text x="728" y="55" text-anchor="end" letter-spacing="1.5">DEFENSIVE DETECTION</text>
 <path d="M32 78H728" stroke="#77766d"/>
-<text x="21" y="244" font-family="Times New Roman,Liberation Serif,serif" font-size="222" font-weight="bold" letter-spacing="-13" textLength="704" lengthAdjust="spacingAndGlyphs">Sunless</text>
+<text x="21" y="228" font-family="Times New Roman,Liberation Serif,serif" font-size="204" font-weight="bold" letter-spacing="-8" textLength="704" lengthAdjust="spacingAndGlyphs">Sunless</text>
 </g>
 <g transform="translate(634 404.43) rotate(33)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">12</text></g>
 <g transform="translate(587.82 389.13) rotate(21.78)"><use href="#sheet"/><text font-family="monospace" font-size="15" fill="#171811" text-anchor="end" x="30" y="-98">11</text></g>
@@ -41,7 +41,7 @@
 <path d="M0 535C54 535 64 405 126 404 L172.18 427.85 L218.36 451.95 L264.55 469.08 L310.73 473.81 L356.91 464.62 L403.09 444.44 L449.27 419.68 L495.45 398.19 L541.64 386.81 L587.82 389.13 L634 404.43 C685 404 671 522 730 522H760" fill="none" stroke="#ff5929" stroke-width="9" stroke-linejoin="round"/>
 <g fill="#151513" stroke="#ebe5d5" stroke-width="1.3"><circle cx="126" cy="404.43" r="12"/><circle cx="172.18" cy="427.85" r="12"/><circle cx="218.36" cy="451.95" r="12"/><circle cx="264.55" cy="469.08" r="12"/><circle cx="310.73" cy="473.81" r="12"/><circle cx="356.91" cy="464.62" r="12"/><circle cx="403.09" cy="444.44" r="12"/><circle cx="449.27" cy="419.68" r="12"/><circle cx="495.45" cy="398.19" r="12"/><circle cx="541.64" cy="386.81" r="12"/><circle cx="587.82" cy="389.13" r="12"/><circle cx="634" cy="404.43" r="12"/></g>
 <g fill="#ff5929"><circle cx="126" cy="404.43" r="6.5"/><circle cx="172.18" cy="427.85" r="6.5"/><circle cx="218.36" cy="451.95" r="6.5"/><circle cx="264.55" cy="469.08" r="6.5"/><circle cx="310.73" cy="473.81" r="6.5"/><circle cx="356.91" cy="464.62" r="6.5"/><circle cx="403.09" cy="444.44" r="6.5"/><circle cx="449.27" cy="419.68" r="6.5"/><circle cx="495.45" cy="398.19" r="6.5"/><circle cx="541.64" cy="386.81" r="6.5"/><circle cx="587.82" cy="389.13" r="6.5"/><circle cx="634" cy="404.43" r="6.5"/></g>
-<g fill="#f4edde" font-family="monospace" font-size="24" letter-spacing="1">
+<g fill="#f4edde" font-family="monospace" font-size="26" letter-spacing="1">
 <path d="M32 617H728" stroke="#77766d"/>
 <text x="32" y="660">12 RECORDS</text>
 <path d="M240 652H493m-12 -10l12 10 -12 10" stroke="#ff5929" fill="none" stroke-width="2"/>

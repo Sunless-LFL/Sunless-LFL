@@ -16,7 +16,7 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({channel:'chrome'});
             for(const width of [375,1366]){
-              const page=await browser.newPage({viewport:{width,height:900},colorScheme:'dark'});
+              const page=await browser.newPage({viewport:{width,height:3400},colorScheme:'dark'});
               const res=await page.goto("https://github.com/Sunless-LFL/Sunless-LFL/tree/review/field-impressions",{waitUntil:'domcontentloaded'});
               console.log('STATUS',res.status(),await page.title());
               const article=page.locator('article').filter({hasText:'Twelve lines'}).first();
@@ -27,7 +27,9 @@ jobs:
               const state=await article.evaluate(el=>({w:el.clientWidth,scroll:el.scrollWidth,images:[...el.querySelectorAll('img')].map(i=>[i.width,i.height,i.naturalWidth]),links:[...el.querySelectorAll('a')].filter(a=>a.textContent.trim()).map(a=>a.href)}));
               console.log("PROOF",width,JSON.stringify(state));
               if(state.w<260||state.scroll>state.w+1||state.images.length!==2) throw Error("layout");
-              const data=await article.screenshot({type:'jpeg',quality:88,animations:'disabled'});
+              await page.evaluate(()=>window.scrollTo(0,0));
+              const rect=await article.boundingBox();
+              const data=await page.screenshot({clip:{x:rect.x-14,y:rect.y-10,width:rect.width+28,height:rect.height+20},type:'jpeg',quality:90,animations:'disabled'});
               const b=data.toString('base64');
               for(let n=0;n<b.length;n+=4096)console.log("FRAME"+width+"="+b.slice(n,n+4096));
               await page.close();
