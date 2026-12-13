@@ -99,6 +99,7 @@ def render(data):
                  '<text x="1000" y="306" text-anchor="end" fill="#c7b5ed" font-size="19">Daily contributions    0 · 1+ · 3+ · 6+ · 12+</text></g></svg>')
     svg = "".join(parts)
     ElementTree.fromstring(svg)
+    Path("assets").mkdir(exist_ok=True)
     Path("assets/activity.svg").write_text(svg, encoding="utf8")
     table = [f"# Repository health · {end}", "",
              "Public GitHub data. Last push covers any branch. Checks refer to the default branch tip. No check means unknown.", "",
@@ -115,4 +116,3 @@ if __name__ == "__main__":
     snapshot = fetch()
     render(snapshot)
     print("PUBLIC_SNAPSHOT=" + json.dumps(snapshot, separators=(",", ":")))
-
