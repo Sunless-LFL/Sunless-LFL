@@ -20,7 +20,7 @@ class ActivityTests(unittest.TestCase):
                 render(snapshot)
             root = ElementTree.parse(Path(tmp) / "assets/activity.svg")
             self.assertEqual(len(root.findall(".//{*}rect")), 367)
-            self.assertIn("13", list(root.itertext()))
+            self.assertIn("13", list(root.getroot().itertext()))
             self.assertNotIn("nullbyte", (Path(tmp) / "HEALTH.md").read_text())
 
 
