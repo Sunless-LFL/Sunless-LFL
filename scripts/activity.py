@@ -1,11 +1,12 @@
-"""Plate V: public activity, drawn from GitHub's own API. No third-party services.
+"""Plate V, the chronicle: public activity, drawn from GitHub's own API. No third-party services.
 
     GH_TOKEN=... python scripts/activity.py           # fetch and render
     python scripts/activity.py --from data/activity.json   # render a saved snapshot
 
-Writes plates/v-activity.svg and data/activity.json. The calendar is a
-seismogram: one needle per day, length proportional to the square root of
-that day's contributions. Below it, the latest public events.
+Writes plates/vii-chronicle.svg (and plates/m/) and data/activity.json. The
+year is a sky: every day is a point on one of seven rings (one per weekday),
+going clockwise from the top. Active days are stars, their size proportional
+to the square root of that day's contributions, joined in date order.
 """
 from __future__ import annotations
 
@@ -19,7 +20,12 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from archive import P, SEAL_KEYFRAMES as SEAL_CSS, seal  # noqa: E402
 from plates import CHAR, GREY, SILVER, WHITE, crops, figure, save, text  # noqa: E402
+
+
+def style(css):
+    return f"<style>{css}</style>"
 
 ROOT = Path(__file__).resolve().parent.parent
 USER = "Sunless-LFL"
@@ -129,60 +135,82 @@ def render(data, out_dir=None, mobile=False):
         raise ValueError("Incomplete calendar")
     start = end - dt.timedelta(days=len(counts) - 1)
     if mobile:
-        W, H, x0, x1, base, amp, mon, row_h, lab = 720, 1060, 48, 672, 400, 80, 13, 66, 16
+        W, H, cx, cy, r0, step, lab = 720, 1560, 360, 640, 112, 29, 16
     else:
-        W, H, x0, x1, base, amp, mon, row_h, lab = 1280, 600, 64, 1216, 250, 75, 10, 22, 12
-    step = (x1 - x0) / (len(counts) - 1)
-    peak = max(counts) or 1
-    needles, ticks, days = [], [], []
+        W, H, cx, cy, r0, step, lab = 1280, 720, 372, 372, 118, 27, 11
+    n_days, peak = len(counts), max(counts) or 1
+    r_out = r0 + 6 * step
+
+    def pos(i):
+        day = start + dt.timedelta(days=i)
+        return P(cx, cy, r0 + day.weekday() * step, -90 + i * 360 / n_days)
+
+    dust, stars, path, months = [], [], [], []
     for i, n in enumerate(counts):
-        x = x0 + i * step
-        days.append(f"M{x:.2f} {base - 2}v4")
+        x, y = pos(i)
         if n:
-            h = 9 + amp * math.sqrt(n / peak)
-            needles.append(f'<path class="nd" d="M{x:.2f} {base - h:.1f}V{base + h:.1f}"/>')
+            r = 1.6 + 4.4 * math.sqrt(n / peak)
+            stars.append((n, i, f'<circle class="st" cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}"/>'))
+            path.append(f"{x:.1f} {y:.1f}")
+        else:
+            dust.append(f"M{x:.1f} {y:.1f}h.01")
         day = start + dt.timedelta(days=i)
         if day.day == 1 and (not mobile or day.month % 2 == 1):
-            ticks.append(f"M{x:.2f} {base + 96}v8")
-            needles.append(text(round(x + 4, 2), base + 113 + (mon - 10), day.strftime("%b").upper(), mon, "g", 2))
+            a = -90 + i * 360 / n_days
+            months.append("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, r_out + 12, a), *P(cx, cy, r_out + 20, a)))
+            tx, ty = P(cx, cy, r_out + 36, a)
+            months.append(("t", round(tx, 1), round(ty + lab / 3, 1), day.strftime("%b").upper()))
+    brightest = {i for _, i, _ in sorted(stars, reverse=True)[:9]}
+    star_svg = "".join(
+        (f'<g class="tw" style="animation-delay:{(k * 1.7) % 7:.1f}s">{svg}</g>' if i in brightest else svg)
+        for k, (_, i, svg) in enumerate(sorted(stars, key=lambda t: t[1])))
+    ticks = "".join(m for m in months if isinstance(m, str))
+    labels = "".join(text(x, y, s, lab, "g", 2, "middle") for _, x, y, s in (m for m in months if not isinstance(m, str)))
+    rings = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r0 + k * step}" fill="none" stroke="{CHAR}" stroke-width=".6"/>' for k in range(7))
+    end_a = -90 + (n_days - 1) * 360 / n_days
+    now = '<path class="now" d="M{:.1f} {:.1f}L{:.1f} {:.1f}" stroke="{}" stroke-dasharray="2 4"/>'.format(
+        *P(cx, cy, r0 - 14, end_a), *P(cx, cy, r_out + 14, end_a), SILVER)
+    sl, scss = seal(cx, cy, r0 * .62, "a", inscription=False, horizon=1.35, weight=.8)
+    halo = "".join("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, r_out + 52, k * 360 / 104), *P(cx, cy, r_out + (58 if k % 8 == 0 else 55), k * 360 / 104)) for k in range(104))
     total, active = sum(counts), sum(n > 0 for n in counts)
-    rule_y = base + 154
-    rows_y = rule_y + (58 if not mobile else 80)
+    css = (SEAL_CSS + scss + f'.st{{fill:{WHITE}}}.tw{{animation:tw 7s ease-in-out infinite}}@keyframes tw{{50%{{opacity:.25}}}}'
+           '.now{animation:now 2.4s ease-in-out infinite}@keyframes now{50%{opacity:.15}}'
+           f'.hl{{transform-origin:{cx}px {cy}px;animation:sr 600s linear infinite}}')
     rows = []
-    for i, (date, repo, line) in enumerate(ledger):
-        y = rows_y + i * row_h
-        if mobile:
-            rows.append(text(x0, y, date, 15, "g") + text(x0 + 130, y, repo, 15, "w")
-                        + text(x0, y + 26, clip(line, 56), 16))
-        else:
-            rows.append(text(64, y, date, 12, "g") + text(180, y, repo, 12, "w") + text(430, y, clip(line, 92), 12))
-    if not rows:
-        rows.append(text(x0, rows_y, "No public events in the last 90 days.", lab, "g"))
-    anim = ('<style>.nd{stroke:' + WHITE + ';stroke-width:1.2}'
-            '.now{animation:now 2.4s ease-in-out infinite}@keyframes now{50%{opacity:.15}}</style>')
     if mobile:
-        head = (text(x0, 76, "V", 16, "g", 3) + text(x0 + 32, 76, "PUBLIC ACTIVITY", 28, "w", 6)
-                + text(x0 + 32, 112, f"{start:%d %b %Y} — {end:%d %b %Y}", 18)
-                + figure(232, 210, f"{total:,}", "contributions", 46, 15)
-                + figure(452, 210, str(active), "active days", 46, 15)
-                + figure(672, 210, str(data["public"]), "public repos", 46, 15))
+        head = (text(48, 96, "V  —  THE CHRONICLE", 20, "g", 5) + text(48, 150, "PUBLIC ACTIVITY", 38, "w", 7)
+                + text(48, 192, f"{start:%d %b %Y} — {end:%d %b %Y}", 20, "", 1))
+        figs = (figure(232, 1060, f"{total:,}", "contributions", 50, 18) + figure(452, 1060, str(active), "active days", 50, 18)
+                + figure(672, 1060, str(data["public"]), "public repos", 50, 18))
+        ry = 1180
+        rows.append(text(48, ry, "LATEST PUBLIC EVENTS", 17, "g", 4))
+        for k, (date, repo, line) in enumerate(ledger):
+            y = ry + 52 + k * 68
+            rows.append(text(48, y, date, 17, "g", 1) + text(210, y, repo, 19, "w", 1) + text(48, y + 30, clip(line, 50), 19, "", 0))
+        if not ledger:
+            rows.append(text(48, ry + 52, "No public events in the last 90 days.", 19, "g"))
+        src = text(672, H - 44, "GitHub API · refreshed daily", 15, "g", 1, "end")
     else:
-        head = (text(64, 72, "V", 12, "g", 3) + text(92, 72, "PUBLIC ACTIVITY", 22, "w", 7)
-                + text(92, 102, f"{start:%d %b %Y}  —  {end:%d %b %Y}", 13)
-                + figure(860, 82, f"{total:,}", "contributions")
-                + figure(1030, 82, str(active), "active days")
-                + figure(1216, 82, str(data["public"]), "public repositories"))
-    body = (anim + crops(W, H) + head
-            + f'<path d="M{x0} {base}H{x1}{"".join(days)}" stroke="{CHAR}"/>'
-            + "".join(needles)
-            + f'<path class="now" d="M{x1 + 0.5} {base - 96}V{base + 96}" stroke="{SILVER}" stroke-dasharray="2 4"/>'
-            + f'<path d="{"".join(ticks)}" stroke="{GREY}"/>'
-            + f'<path d="M{x0} {rule_y}H{x1}" stroke="{CHAR}"/>'
-            + text(x0, rule_y + (26 if not mobile else 36), "LATEST PUBLIC EVENTS", 10 if not mobile else 14, "g", 3)
-            + "".join(rows)
-            + text(x1, H - (24 if not mobile else 36), "source: GitHub API · refreshed daily", 10 if not mobile else 14, "g", 1, "end"))
-    save("v-activity.svg", W, H, f"Public GitHub activity through {end}",
-         f"{total} contributions on {active} days between {start} and {end}, one needle per day. "
+        tx = 760
+        head = (text(tx, 128, "V  —  THE CHRONICLE", 13, "g", 5) + text(tx, 172, "PUBLIC ACTIVITY", 30, "w", 9)
+                + text(tx, 204, f"{start:%d %b %Y}  —  {end:%d %b %Y}", 14, "", 1))
+        figs = (figure(tx + 150, 300, f"{total:,}", "contributions", 46, 11) + figure(tx + 300, 300, str(active), "active days", 46, 11)
+                + figure(1216, 300, str(data["public"]), "public repos", 46, 11))
+        rows.append(text(tx, 392, "LATEST PUBLIC EVENTS", 11, "g", 4))
+        for k, (date, repo, line) in enumerate(ledger):
+            y = 428 + k * 46
+            rows.append(text(tx, y, date, 11, "g", 1) + text(tx + 96, y, repo, 12, "w", 1) + text(tx, y + 19, clip(line, 60), 12, "", 0))
+        if not ledger:
+            rows.append(text(tx, 428, "No public events in the last 90 days.", 12, "g"))
+        src = text(tx, H - 40, "One point per day, one ring per weekday. Source: GitHub API, daily.", 11, "g", 1)
+    body = (style(css) + crops(W, H) + head + rings
+            + f'<path d="{"".join(dust)}" stroke="{GREY}" stroke-width="1.6" stroke-linecap="round"/>'
+            + (f'<path d="M{"L".join(path)}" fill="none" stroke="{SILVER}" stroke-width=".5" stroke-opacity=".45"/>' if len(path) > 1 else "")
+            + star_svg + now + sl + f'<g class="hl"><path d="{halo}" stroke="{GREY}"/></g>'
+            + f'<path d="{ticks}" stroke="{GREY}"/>' + labels + figs + "".join(rows) + src)
+    save("vii-chronicle.svg", W, H, f"Public GitHub activity through {end}",
+         f"{total} contributions on {active} days between {start} and {end}. Each day is a point on one of seven "
+         "rings, one ring per weekday; active days are stars joined in order. "
          + ("Latest public events: " + "; ".join(f"{d} {r} {l}" for d, r, l in ledger) if ledger else ""),
          body, out=out_dir, mobile=mobile)
 
@@ -195,6 +223,6 @@ if __name__ == "__main__":
         (ROOT / "data" / "activity.json").write_text(json.dumps(snapshot, indent=1) + "\n", encoding="utf-8")
     render(snapshot)
     render(snapshot, mobile=True)
-    ElementTree.parse(ROOT / "plates" / "v-activity.svg")
-    ElementTree.parse(ROOT / "plates" / "m" / "v-activity.svg")
+    ElementTree.parse(ROOT / "plates" / "vii-chronicle.svg")
+    ElementTree.parse(ROOT / "plates" / "m" / "vii-chronicle.svg")
     print(f"activity through {snapshot['end']}: {sum(snapshot['counts'])} contributions, {len(snapshot['ledger'])} events")

@@ -18,13 +18,17 @@ jobs:
         with:
           persist-credentials: false
       - name: Tests
-        run: python3 scripts/test_activity.py
+        run: |
+          python3 scripts/test_activity.py
+          python3 scripts/test_archive.py
       - name: Static plates are reproducible
         run: |
-          python3 scripts/plates.py
+          python3 scripts/archive.py
           git diff --exit-code -- plates/
-      - name: Live activity renders
-        run: python3 scripts/activity.py
+      - name: Live plates render
+        run: |
+          python3 scripts/activity.py
+          python3 scripts/chamber.py
         env:
           GH_TOKEN: ${{ github.token }}
       - name: No personal details
@@ -39,7 +43,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - run: python3 scripts/activity.py
+      - run: |
+          python3 scripts/activity.py
+          python3 scripts/chamber.py
         env:
           GH_TOKEN: ${{ github.token }}
       - run: python3 scripts/check_identity.py
@@ -47,7 +53,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add plates/v-activity.svg plates/m/v-activity.svg data/activity.json
+          git add plates/vii-chronicle.svg plates/m/vii-chronicle.svg plates/viii-chamber.svg plates/m/viii-chamber.svg data/activity.json
           git diff --cached --quiet && exit 0
-          git commit -m 'Refresh public activity'
+          git commit -m 'Refresh the chronicle and the chamber'
           git push origin HEAD:main

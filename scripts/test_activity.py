@@ -30,14 +30,14 @@ class ActivityTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 render(snapshot([0] * 364 + [value]))
 
-    def test_one_needle_per_active_day_and_real_totals(self):
+    def test_one_star_per_active_day_and_real_totals(self):
         counts = [0] * 365 + [13]
         counts[100] = 2
         with tempfile.TemporaryDirectory() as tmp:
             render(snapshot(counts, "2024-12-31", [["2024-12-30", "nullbyte", "merged #1  A & B <ok>"]]), tmp)
-            root = ElementTree.parse(Path(tmp) / "v-activity.svg").getroot()
-        needles = [p for p in root.iter(NS + "path") if p.get("class") == "nd"]
-        self.assertEqual(len(needles), 2)
+            root = ElementTree.parse(Path(tmp) / "vii-chronicle.svg").getroot()
+        stars = [c for c in root.iter(NS + "circle") if c.get("class") == "st"]
+        self.assertEqual(len(stars), 2)
         words = " ".join(root.itertext())
         self.assertIn("15", words)          # total contributions
         self.assertIn("A & B <ok>", words)  # escaped, still readable
@@ -46,7 +46,7 @@ class ActivityTests(unittest.TestCase):
     def test_empty_ledger_says_so(self):
         with tempfile.TemporaryDirectory() as tmp:
             render(snapshot([0] * 365), out_dir=tmp)
-            words = " ".join(ElementTree.parse(Path(tmp) / "v-activity.svg").getroot().itertext())
+            words = " ".join(ElementTree.parse(Path(tmp) / "vii-chronicle.svg").getroot().itertext())
         self.assertIn("No public events", words)
 
     def test_describe_ignores_unknown_and_foreign_detail(self):
