@@ -29,7 +29,7 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 
 
 def problems():
-    files = [ROOT / "README.md", *sorted((ROOT / "plates").glob("*.svg")), *sorted((ROOT / "data").glob("*.json"))]
+    files = [ROOT / "README.md", *sorted((ROOT / "plates").rglob("*.svg")), *sorted((ROOT / "data").glob("*.json"))]
     for path in files:
         content = path.read_text(encoding="utf-8")
         for match in EMAIL.findall(content):

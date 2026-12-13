@@ -365,33 +365,33 @@
   0,
   0,
   0,
-  15
+  31
  ],
  "ledger": [
   [
    "2026-12-13",
-   "Sunless-LFL",
-   "opened #4  Sunless \u00b7 Twelve records, one finding"
+   "win32-process-monitor",
+   "opened #4  Follow the repository rename"
+  ],
+  [
+   "2026-12-13",
+   "win32-process-monitor",
+   "merged #1  Connect the rule to snapshot changes; tests, live Windows demo and CI"
+  ],
+  [
+   "2026-12-13",
+   "nullbyte",
+   "merged #1  Repair packaging, keep Geo-IP opt-in, add sample logs, real output and Windows CI"
   ],
   [
    "2026-12-13",
    "Sunless-LFL",
-   "opened #3  Redesign the Sunless profile in monochrome"
+   "opened #5  SUNLESS: The Absence \u2014 complete profile redesign"
   ],
   [
    "2026-12-13",
    "Sunless-LFL",
-   "merged #1  Build the SUNLESS profile and public activity dashboard"
-  ],
-  [
-   "2026-12-13",
-   "Sunless-LFL",
-   "pushed to portfolio/sunless-identity"
-  ],
-  [
-   "2026-12-13",
-   "win32-process-monitor.",
-   "opened #2  Integrate the rule engine, add CMake build, tests and CI demo"
+   "closed #4  Sunless \u00b7 Twelve records, one finding"
   ]
  ],
  "public": 7
