@@ -1,84 +1,39 @@
-<div align="center">
+<img width="100%" src="assets/sunless.svg" alt="SUNLESS — Iyad Benchagra, detection engineering and systems">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=7F77DD&center=true&vCenter=true&width=435&lines=Cybersecurity+Engineer+in+training;C%2B%2B+%7C+Python+%7C+Security+Tools;Building+secure+systems+from+scratch)](https://git.io/typing-svg)
+I’m **Iyad Benchagra**, a fourth-year computer engineering student at EMSI in Morocco. I’m interested in the gap between an event and a useful alert. My projects explore what a log can tell us, what a process snapshot misses, and how to test both.
 
-# Hey, I'm Sunless👋
+**Looking for a two-month cybersecurity internship in summer 2027.** [Get in touch](mailto:benchagraiyad1@gmail.com)
 
-CS Engineering Student · Cybersecurity · Morocco
+## Selected work
 
-</div>
----
+<a href="https://github.com/Sunless-LFL/nullbyte"><img width="49%" src="assets/nullbyte.svg" alt="Nullbyte · Python log analysis"></a>
+<a href="https://github.com/Sunless-LFL/win32-process-monitor."><img width="49%" src="assets/win32.svg" alt="Win32 Process Monitor · C++"></a>
+<a href="https://github.com/Sunless-LFL/FitCoach-Android"><img width="49%" src="assets/fitcoach.svg" alt="FitCoach · Android team project"></a>
+<a href="https://github.com/Sunless-LFL/carpooling"><img width="49%" src="assets/rides.svg" alt="Sunless Express · Laravel"></a>
 
-### 👨‍💻 About Me
+**Start with [Nullbyte](https://github.com/Sunless-LFL/nullbyte/pull/1).** Twelve synthetic SSH failures produce one finding. The regression test checks the installed module in a separate directory and keeps IP enrichment off by default.
 
-- 🎓 **4th-year Computer Engineering student at EMSI**, specializing in cybersecurity
-- 🔐 Built **Apollo**, a data loss prevention prototype during my 2026 internship (source code kept private)
-- 🖥️ [**Win32 Process Monitor**](https://github.com/Sunless-LFL/PDF-diddy) — Windows process monitoring with C++ and the Win32 API
-- 🛡️ [**Nullbyte**](https://github.com/Sunless-LFL/nullbyte) — Security log analysis and detection with Python
-- 🔎 [**ReConan**](https://github.com/Sunless-LFL/ReConan) — Desktop OSINT investigation platform built with JavaFX
-- 🎯 Looking for a **two-month summer 2027 internship** in cybersecurity, systems, or software development
-- 📫 **[benchagraiyad1@gmail.com](mailto:benchagraiyad1@gmail.com)**
+[Win32 Process Monitor](https://github.com/Sunless-LFL/win32-process-monitor./pull/1) is an experimental extension of work shared with XelVision. The synthetic rules are tested. Live execution is on hold for security review. [FitCoach](https://github.com/Sunless-LFL/FitCoach-Android) is a team project.
 
----
+**Open-source contribution** · I contributed [Docker Compose configuration](https://github.com/Sunless-LFL/ReConan/commit/c865f06936e984420c4ecd2e1e137aacb94ba10b) to my fork of [SBAI-Youness/ReConan](https://github.com/SBAI-Youness/ReConan).
 
-### 🛠️ Tech Stack
+## Engineering milestones
 
-![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
-![Kali](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows_API-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+<img width="100%" src="assets/evidence.svg" alt="104 Nullbyte tests on three Python versions and 216 Android workout prescriptions checked">
 
----
+[Nullbyte test matrix](https://github.com/Sunless-LFL/nullbyte/actions/runs/49147097244) · [FitCoach catalogue review](https://github.com/Sunless-LFL/FitCoach-Android/pull/2) · December 2026
 
-### 📊 GitHub Stats
+| Area | Tools I use |
+| --- | --- |
+| Detection and analysis | Python, pytest, SQLite, structured logs |
+| Windows systems | C++17, Tool Help, CMake |
+| Applications | Java, Android XML, PHP, Laravel |
+| Delivery | Git, GitHub Actions, Docker Compose |
 
-<div align="center">
+## GitHub activity
 
-![Stats](https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Sunless-LFL&theme=tokyonight&animation=load)
+<img width="100%" src="assets/activity.svg" alt="GitHub contribution calendar and public non-fork repository totals">
 
-![Languages](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Sunless-LFL&theme=tokyonight&animation=draw)
+The moving trace follows calendar days. Brighter squares indicate more contributions. GitHub supplies the daily counts. Repository and star totals exclude forks.
 
-[![Streak](https://streak-stats.demolab.com/?user=Sunless-LFL&theme=tokyonight&hide_border=true)](https://git.io/streak-stats)
-
-### 📈 Activity
-
-<div align="center">
-
-[![Contribution overview](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Sunless-LFL&theme=tokyonight)](https://github.com/Sunless-LFL?tab=overview&from=2026-01-01&to=2026-12-31)
-
-[View my contribution history on GitHub](https://github.com/Sunless-LFL)
-
-</div>
-
-</div>
----
-
-### 🏆 Featured Projects
-
-<div align="center">
-
-[![Nullbyte](https://img.shields.io/badge/Nullbyte-Python%20Security%20Logs-7F77DD?style=for-the-badge&logo=python&logoColor=white)](https://github.com/Sunless-LFL/nullbyte)
-[![ReConan](https://img.shields.io/badge/ReConan-Java%20OSINT-405C9A?style=for-the-badge&logo=openjdk&logoColor=white)](https://github.com/Sunless-LFL/ReConan)
-
-[![Win32 Process Monitor](https://img.shields.io/badge/Win32%20Process%20Monitor-C%2B%2B%20%7C%20Win32-6246A9?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Sunless-LFL/PDF-diddy)
-[![Password Security](https://img.shields.io/badge/Password%20Security-C%2B%2B%20Research-2E4678?style=for-the-badge&logo=cplusplus&logoColor=white)](https://github.com/Sunless-LFL/password-security-analysis-tool)
-
-</div>
----
-
-### 🐍 Contribution Snake
-
-<div align="center">
-
-![Snake dark](https://raw.githubusercontent.com/Sunless-LFL/Sunless-LFL/output/github-contribution-grid-snake-dark.svg)
-
-</div>
+[Repository health](HEALTH.md) · [Maintenance roadmap](ROADMAP.md) · [How the calendar is built](scripts/activity.py)

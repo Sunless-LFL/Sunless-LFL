@@ -74,10 +74,10 @@ def render(data):
              '<rect width="1040" height="352" rx="24" fill="#0d0a18"/>',
              '<g font-family="DejaVu Sans,Arial,sans-serif" fill="#f2edff">']
     metrics = [(sum(counts), "Contributions"), (sum(n > 0 for n in counts), "Active days"),
-               (data["projects"], "Public originals"), (data["stars"], "Stars on originals")]
+               (data["projects"], "Public non-forks"), (data["stars"], "Stars on non-forks")]
     for index, (value, label) in enumerate(metrics):
         x = 38 + 244 * index
-        parts.append(f'<text x="{x}" y="58" font-size="38" font-weight="700">{value:,}</text>'
+        parts.append(f'<text x="{x}" y="58" font-size="38" font-weight="700"><animate class="motion" attributeName="opacity" values=".75;1" dur="1.2s" repeatCount="1"/>{value:,}</text>'
                      f'<text x="{x}" y="87" font-size="19" fill="#bcaedb">{label}</text>')
     route = []
     for col in range(columns):
