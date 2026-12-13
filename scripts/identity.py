@@ -51,7 +51,7 @@ def hero():
     <circle cx="-91" cy="-86" r="5" fill="white"/>
     <path d="M-123 -86H-59M-91 -114V-58" stroke="white"/>
     </g>"""
-    art += label(52, 72, "IYAD BENCHAGRA", 19, "#be9eff", 'class="mono" letter-spacing="4"')
+    art += label(52, 72, "DETECTION ENGINEERING", 19, "#be9eff", 'class="mono" letter-spacing="4"')
     glyph = {"S":"M52 0H10L0 10V22L10 32H42L52 42V54L42 64H0",
              "U":"M0 0V53L11 64H41L52 53V0", "N":"M0 64V0L52 64V0",
              "L":"M0 0V64H52", "E":"M52 0H0V64H52M0 32H42"}
@@ -60,7 +60,7 @@ def hero():
     art += label(53, 255, "Detection engineering  /  Systems", 26)
     art += '<path d="M54 302h78l8 -10l10 19l11 -33l11 24h370" stroke="#9f70ff" stroke-width="2" fill="none"/>'
     art += '<circle class="motion" r="3" fill="#76ffe1"><animateMotion path="M54 302h78l8 -10l10 19l11 -33l11 24h370" dur="6s" repeatCount="indefinite"/></circle>'
-    save("sunless", 1040, 364, "SUNLESS · Iyad Benchagra · Detection engineering and systems", art)
+    save("sunless", 1040, 364, "Sunless · Detection engineering and systems", art)
 
 
 def card(name, title, line, stack, icon, number):
