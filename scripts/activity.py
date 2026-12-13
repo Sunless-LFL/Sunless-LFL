@@ -35,6 +35,16 @@ PROJECTS = {
 }
 
 
+def validate_dates(days):
+    """Do not place events on the wrong day when a response is incomplete."""
+    if not days:
+        raise ValueError("Missing calendar")
+    first = dt.date.fromisoformat(days[0][0])
+    for index, (date, _) in enumerate(days):
+        if dt.date.fromisoformat(date) != first + dt.timedelta(days=index):
+            raise ValueError("Calendar gap or duplicate")
+
+
 def fetch():
     request = urllib.request.Request(
         "https://api.github.com/graphql", json.dumps({"query": QUERY}).encode(),
@@ -48,6 +58,7 @@ def fetch():
         raise ValueError("Add pagination before reporting totals")
     weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
     days = [(day["date"], day["contributionCount"]) for w in weeks for day in w["contributionDays"]]
+    validate_dates(days)
     repos = {}
     for repo in user["repositories"]["nodes"]:
         if repo["name"] in PROJECTS:
@@ -62,7 +73,7 @@ def fetch():
 def render(data):
     counts = data["counts"]
     end = dt.date.fromisoformat(data["end"])
-    if not (350 <= len(counts) <= 372 and all(type(n) is int and n >= 0 for n in counts)):
+    if not (365 <= len(counts) <= 372 and all(type(n) is int and n >= 0 for n in counts)):
         raise ValueError("Incomplete calendar")
     start = end - dt.timedelta(days=len(counts)-1)
     offset = (start.weekday()+1) % 7
@@ -108,7 +119,11 @@ def render(data):
         if name in data["repos"]:
             pushed, state = data["repos"][name]
             table.append(f"| [{name}](https://github.com/Sunless-LFL/{name}) | {pushed} | {state} | {action} |")
-    table.extend(["", "[Maintenance plan](ROADMAP.md) · Review open PRs, dependency alerts and release holds before starting a new build."])
+    table.extend(["", "## Calendar summary", "",
+                  f"From {start} through {end}, GitHub reported **{sum(counts):,} contributions** "
+                  f"across **{sum(n > 0 for n in counts)} active days**. "
+                  f"Public non-fork repositories total {data['projects']} with {data['stars']} stars.",
+                  "", "[Maintenance plan](ROADMAP.md) · Review open PRs, dependency alerts and release holds before starting a new build."])
     Path("HEALTH.md").write_text("\n".join(table)+"\n", encoding="utf8")
 
 

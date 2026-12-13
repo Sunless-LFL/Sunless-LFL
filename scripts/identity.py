@@ -75,7 +75,7 @@ def card(name, title, line, stack, icon, number):
 
 def evidence():
     art = ""
-    for i, (count, title) in enumerate([("104", "Nullbyte tests"), ("216", "Workout prescriptions"), ("3", "Python versions")]):
+    for i, (count, title) in enumerate([("115", "Nullbyte tests"), ("216", "Workout prescriptions"), ("3", "Python versions")]):
         x = 35 + 338*i
         art += f'<g transform="translate({x} 44)" stroke="#be92ff" stroke-width="3" fill="none">'
         art += '<path d="M8 0H46V15C46 48 8 48 8 15ZM8 5H0Q0 27 12 26M46 5H54Q54 27 42 26M27 40V52M13 53H41"/>'

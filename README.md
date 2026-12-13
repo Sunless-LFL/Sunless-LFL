@@ -11,17 +11,19 @@ I’m **Iyad Benchagra**, a fourth-year computer engineering student at EMSI in 
 <a href="https://github.com/Sunless-LFL/FitCoach-Android"><img width="49%" src="assets/fitcoach.svg" alt="FitCoach · Android team project"></a>
 <a href="https://github.com/Sunless-LFL/carpooling"><img width="49%" src="assets/rides.svg" alt="Sunless Express · Laravel"></a>
 
-**Start with [Nullbyte](https://github.com/Sunless-LFL/nullbyte/pull/1).** Twelve synthetic SSH failures produce one finding. The regression test checks the installed module in a separate directory and keeps IP enrichment off by default.
+**Start with [Nullbyte](https://github.com/Sunless-LFL/nullbyte/pull/1).** Twelve synthetic SSH failures produce one finding. Run the sample with `--offline` to keep IP addresses local even when a configuration file enables lookups.
 
-[Win32 Process Monitor](https://github.com/Sunless-LFL/win32-process-monitor./pull/1) is an experimental extension of work shared with XelVision. The synthetic rules are tested. Live execution is on hold for security review. [FitCoach](https://github.com/Sunless-LFL/FitCoach-Android) is a team project.
+[Win32 Process Monitor](https://github.com/Sunless-LFL/win32-process-monitor./pull/1) is an experimental extension of work shared with XelVision. The synthetic rules are tested. Live execution is on hold for security review. [FitCoach](https://github.com/Sunless-LFL/FitCoach-Android) is a team project. Its catalogue check validates each exercise before the emulator tests run.
+
+[Sunless Express](https://github.com/Sunless-LFL/carpooling/pull/1) uses a database transaction to reserve the final seat. The test follows a booking through a rejected second request, a refund and a repeated cancellation.
 
 **Open-source contribution** · I contributed [Docker Compose configuration](https://github.com/Sunless-LFL/ReConan/commit/c865f06936e984420c4ecd2e1e137aacb94ba10b) to my fork of [SBAI-Youness/ReConan](https://github.com/SBAI-Youness/ReConan).
 
 ## Engineering milestones
 
-<img width="100%" src="assets/evidence.svg" alt="104 Nullbyte tests on three Python versions and 216 Android workout prescriptions checked">
+<img width="100%" src="assets/evidence.svg" alt="115 Nullbyte tests on three Python versions and 216 Android workout prescriptions checked">
 
-[Nullbyte test matrix](https://github.com/Sunless-LFL/nullbyte/actions/runs/49147097244) · [FitCoach catalogue review](https://github.com/Sunless-LFL/FitCoach-Android/pull/2) · December 2026
+[115 Nullbyte tests across three Python versions](https://github.com/Sunless-LFL/nullbyte/actions/runs/49160268266) · [216 workout prescriptions checked](https://github.com/Sunless-LFL/FitCoach-Android/pull/2) · December 2026
 
 | Area | Tools I use |
 | --- | --- |
@@ -34,6 +36,6 @@ I’m **Iyad Benchagra**, a fourth-year computer engineering student at EMSI in 
 
 <img width="100%" src="assets/activity.svg" alt="GitHub contribution calendar and public non-fork repository totals">
 
-The moving trace follows calendar days. Brighter squares indicate more contributions. GitHub supplies the daily counts. Repository and star totals exclude forks.
+The animated snake traces the calendar grid. Brighter squares indicate more contributions. GitHub supplies the daily counts. Repository and star totals exclude forks.
 
 [Repository health](HEALTH.md) · [Maintenance roadmap](ROADMAP.md) · [How the calendar is built](scripts/activity.py)
