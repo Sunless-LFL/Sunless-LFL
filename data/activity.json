@@ -365,9 +365,19 @@
   0,
   0,
   0,
-  50
+  54
  ],
  "ledger": [
+  [
+   "2026-12-13",
+   "Sunless-LFL",
+   "merged #6  SUNLESS: The Black Archive"
+  ],
+  [
+   "2026-12-13",
+   "Sunless-LFL",
+   "opened #6  SUNLESS: The Black Archive"
+  ],
   [
    "2026-12-13",
    "Sunless-LFL",
@@ -382,16 +392,6 @@
    "2026-12-13",
    "carpooling",
    "merged #1  Make reservations and refunds atomic"
-  ],
-  [
-   "2026-12-13",
-   "win32-process-monitor",
-   "merged #3  Bump actions/checkout from 4.2.2 to 7.0.1"
-  ],
-  [
-   "2026-12-13",
-   "nullbyte",
-   "merged #3  chore(deps): bump actions/setup-python from 5 to 7"
   ]
  ],
  "public": 7
