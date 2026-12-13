@@ -365,9 +365,14 @@
   0,
   0,
   0,
-  46
+  50
  ],
  "ledger": [
+  [
+   "2026-12-13",
+   "Sunless-LFL",
+   "merged #5  SUNLESS: The Absence \u2014 complete profile redesign"
+  ],
   [
    "2026-12-13",
    "FitCoach-Android",
@@ -387,11 +392,6 @@
    "2026-12-13",
    "nullbyte",
    "merged #3  chore(deps): bump actions/setup-python from 5 to 7"
-  ],
-  [
-   "2026-12-13",
-   "nullbyte",
-   "merged #2  chore(deps): bump actions/checkout from 4.2.2 to 7.0.1"
   ]
  ],
  "public": 7
