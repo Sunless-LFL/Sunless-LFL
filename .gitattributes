@@ -1,2 +1,2 @@
-plates/*.svg text eol=lf
+plates/**/*.svg text eol=lf
 data/*.json text eol=lf

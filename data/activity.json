@@ -365,33 +365,33 @@
   0,
   0,
   0,
-  31
+  46
  ],
  "ledger": [
   [
    "2026-12-13",
-   "win32-process-monitor",
-   "opened #4  Follow the repository rename"
+   "FitCoach-Android",
+   "merged #2  Check every workout prescription before building the APK"
+  ],
+  [
+   "2026-12-13",
+   "carpooling",
+   "merged #1  Make reservations and refunds atomic"
   ],
   [
    "2026-12-13",
    "win32-process-monitor",
-   "merged #1  Connect the rule to snapshot changes; tests, live Windows demo and CI"
+   "merged #3  Bump actions/checkout from 4.2.2 to 7.0.1"
   ],
   [
    "2026-12-13",
    "nullbyte",
-   "merged #1  Repair packaging, keep Geo-IP opt-in, add sample logs, real output and Windows CI"
+   "merged #3  chore(deps): bump actions/setup-python from 5 to 7"
   ],
   [
    "2026-12-13",
-   "Sunless-LFL",
-   "opened #5  SUNLESS: The Absence \u2014 complete profile redesign"
-  ],
-  [
-   "2026-12-13",
-   "Sunless-LFL",
-   "closed #4  Sunless \u00b7 Twelve records, one finding"
+   "nullbyte",
+   "merged #2  chore(deps): bump actions/checkout from 4.2.2 to 7.0.1"
   ]
  ],
  "public": 7
