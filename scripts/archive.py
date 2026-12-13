@@ -237,7 +237,7 @@ def plate_signal(mobile=False):
     data = json.loads((ROOT / "data" / "nullbyte.json").read_text(encoding="utf-8"))
     frac, breaks = _timeline(data)
     if mobile:
-        W, H, M = 720, 1440, 48
+        W, H, M = 720, 1480, 48
         cx, cy, r0, band, gapb = 360, 700, 92, 44, 10
         tx, ty = M, 96
     else:
@@ -285,7 +285,7 @@ def plate_signal(mobile=False):
         notes = (lines_block(M, 1120, ["Web · SSH · syslog · Windows logs",
                                        "Brute force · injection · scanners",
                                        "Local by default · Geo-IP opt-in", legend], 22, 38)
-                 + lines_block(M, 1256, rings, 17, 28, "g"))
+                 + lines_block(M, 1296, rings, 17, 28, "g"))
         foot = text(M, H - 50, "→ github.com/Sunless-LFL/nullbyte", 22, "w", 1)
     else:
         head = header(tx, ty, "I", "THE SIGNAL", "NULLBYTE", "Security log analysis  ·  Python CLI", False)
