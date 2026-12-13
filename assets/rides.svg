@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 220"><title>Sunless Express · Follow a seat from search to refund.</title><defs>
+<radialGradient id="halo"><stop stop-color="#f9eaff"/><stop offset=".39" stop-color="#c799ff"/>
+<stop offset=".48" stop-color="#782bff"/><stop offset=".70" stop-color="#361479"/><stop offset="1" stop-color="#0a0814" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#8450ff"/><stop offset=".42" stop-color="#fff"/><stop offset=".68" stop-color="#a967ff"/><stop offset="1" stop-color="#230f5a"/></linearGradient>
+<linearGradient id="ink" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c3adff"/></linearGradient>
+<linearGradient id="disc" x2=".82" y2="1"><stop stop-color="#291552"/><stop offset=".55" stop-color="#0b0816"/><stop offset="1" stop-color="#040308"/></linearGradient>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif} .mono{font-family:DejaVu Sans Mono,monospace}
+@media(prefers-reduced-motion:reduce){.motion{display:none}}</style></defs><rect width="510" height="220" fill="#0a0814" rx="24"/><circle cx="445" cy="29" r="142" fill="url(#halo)" opacity=".45"/><g transform="translate(408 26)" stroke="#e1d3ff" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M5 9H46Q67 9 58 25Q54 32 46 32H20Q0 32 9 49H55M45 40L55 49L45 58"/></g><text x="30" y="45" fill="#bd9aff" font-size="17" class="mono">04   /   LARAVEL</text><text x="28" y="107" fill="#faf7ff" font-size="37" font-weight="bold">Sunless Express</text><text x="30" y="154" fill="#d5ccec" font-size="21" >Follow a seat from search to refund.</text><path d="M30 190H480M467 181L480 190L467 199" stroke="#9971f9" stroke-width="2" fill="none"/></svg>
