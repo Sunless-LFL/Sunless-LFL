@@ -1,16 +1,23 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 from xml.etree import ElementTree
 
-from activity import render, validate_dates
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from activity import describe, render, validate_dates  # noqa: E402
+
+NS = "{http://www.w3.org/2000/svg}"
+
+
+def snapshot(counts, end="2026-12-13", ledger=()):
+    return dict(counts=counts, end=end, public=7, ledger=list(ledger))
 
 
 class ActivityTests(unittest.TestCase):
     def test_rejects_partial_calendar(self):
         with self.assertRaises(ValueError):
-            render(dict(counts=[0], end="2026-12-13"))
+            render(snapshot([0]))
 
     def test_missing_or_repeated_dates(self):
         for date in ["2024-02-28", "2024-03-01"]:
@@ -21,20 +28,34 @@ class ActivityTests(unittest.TestCase):
     def test_rejects_invalid_counts(self):
         for value in [-1, True, "1"]:
             with self.subTest(value=value), self.assertRaises(ValueError):
-                render(dict(counts=[0] * 364 + [value], end="2026-12-13"))
+                render(snapshot([0] * 364 + [value]))
 
-    def test_leap_year_and_partial_weeks(self):
-        snapshot = dict(counts=[0] * 365 + [13], end="2024-12-31", projects=1,
-                        stars=0, repos={})
+    def test_one_needle_per_active_day_and_real_totals(self):
+        counts = [0] * 365 + [13]
+        counts[100] = 2
         with tempfile.TemporaryDirectory() as tmp:
-            with patch("activity.Path", side_effect=lambda name: Path(tmp) / name):
-                render(snapshot)
-            root = ElementTree.parse(Path(tmp) / "assets/activity.svg")
-            self.assertEqual(len(root.findall(".//{*}rect")), 367)
-            self.assertIn("13", list(root.getroot().itertext()))
-            report = (Path(tmp) / "HEALTH.md").read_text()
-            self.assertNotIn("nullbyte", report)
-            self.assertIn("13 contributions", report)
+            render(snapshot(counts, "2024-12-31", [["2024-12-30", "nullbyte", "merged #1  A & B <ok>"]]), tmp)
+            root = ElementTree.parse(Path(tmp) / "v-activity.svg").getroot()
+        needles = [p for p in root.iter(NS + "path") if p.get("class") == "nd"]
+        self.assertEqual(len(needles), 2)
+        words = " ".join(root.itertext())
+        self.assertIn("15", words)          # total contributions
+        self.assertIn("A & B <ok>", words)  # escaped, still readable
+        self.assertIn("15 contributions", root.find(NS + "desc").text)
+
+    def test_empty_ledger_says_so(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            render(snapshot([0] * 365), out_dir=tmp)
+            words = " ".join(ElementTree.parse(Path(tmp) / "v-activity.svg").getroot().itertext())
+        self.assertIn("No public events", words)
+
+    def test_describe_ignores_unknown_and_foreign_detail(self):
+        none = lambda *_: ""  # noqa: E731
+        self.assertIsNone(describe({"type": "WatchEvent", "payload": {}}, none))
+        self.assertEqual(describe({"type": "PushEvent", "payload": {"ref": "refs/heads/main"}}, none), "pushed to main")
+        pr = {"type": "PullRequestEvent", "repo": {"name": "Sunless-LFL/x"},
+              "payload": {"action": "closed", "pull_request": {"number": 3, "merged": True}}}
+        self.assertEqual(describe(pr, lambda r, n: "Title"), "merged #3  Title")
 
 
 if __name__ == "__main__":
