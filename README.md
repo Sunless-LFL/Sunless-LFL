@@ -1,8 +1,8 @@
-<img width="100%" src="assets/sunless.svg" alt="SUNLESS — Iyad Benchagra, detection engineering and systems">
+<img width="100%" src="assets/sunless.svg" alt="Sunless, detection engineering and systems">
 
-I’m **Iyad Benchagra**, a fourth-year computer engineering student at EMSI in Morocco. I’m interested in the gap between an event and a useful alert. My projects explore what a log can tell us, what a process snapshot misses, and how to test both.
+I’m **Sunless**, a fourth-year computer engineering student at EMSI in Morocco. I’m interested in the gap between an event and a useful alert. My projects explore what a log can tell us, what a process snapshot misses, and how to test both.
 
-**Looking for a two-month cybersecurity internship in summer 2027.** [Get in touch](mailto:benchagraiyad1@gmail.com)
+**Looking for a two-month cybersecurity internship in summer 2027.**
 
 ## Selected work
 
