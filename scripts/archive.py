@@ -587,7 +587,8 @@ def plate_cipher(mobile=False):
         hx = (text(M, 1030, f"sha256(\"{SAMPLE}\")", 20, "g", 1)
               + "".join(text(M, 1072 + i * 34, " ".join(r[j:j + 4] for j in range(0, 16, 4)), 24, "w", 2) for i, r in enumerate(hexrows))
               + text(M, 1232, f"recovered at candidate {idx + 1:,}", 22, "", 1)
-              + text(M, 1270, "dictionary phase: in development", 20, "g", 1))
+              + text(M, 1270, "dictionary phase: in development", 20, "g", 1)
+              + text(M, 1308, "illustrative motion: no live search", 20, "", 1))
         foot = text(M, H - 50, "→ …/password-security-analysis-tool", 22, "w", 1)
     else:
         head = header(760, 128, "III", "THE CIPHER", "PASSWORD ANALYSIS", "Exhaustive search  ·  SHA-256 (OpenSSL)  ·  C++", False)
@@ -597,7 +598,7 @@ def plate_cipher(mobile=False):
               + "".join(text(760, 420 + i * 24, " ".join(r[j:j + 4] for j in range(0, 16, 4)), 16, "w", 3) for i, r in enumerate(hexrows))
               + text(760, 540, f"Recovered at candidate {idx + 1:,} of the bijective", 14, "", 1)
               + text(760, 564, "base-26 enumeration. Dictionary phase in development.", 14, "", 1))
-        foot = (text(760, H - 72, "Illustrative motion: the dials show no live search.", 11, "g", 1)
+        foot = (text(760, H - 72, "Illustrative motion: the dials show no live search.", 12, "", 1)
                 + text(760, H - 40, "→ github.com/Sunless-LFL/password-security-analysis-tool", 13, "w", 1))
     body = (style("".join(css) + scss) + crops(W, H) + head + figs + "".join(rings) + motion + pointer + sl
             + hx + foot)
