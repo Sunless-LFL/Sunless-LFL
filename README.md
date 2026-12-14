@@ -9,8 +9,6 @@
 <picture><source media="(max-width: 700px)" srcset="plates/m/vi-eidolon.svg"><img width="100%" src="plates/vi-eidolon.svg" alt="An encrypted transmission. Silver particles drift together into an impossible triangle and apart again. EIDOLON. Project / III. Status: in development. XII.MMXXVI. Every action leaves a ghost."></picture>
 
 <picture><source media="(max-width: 700px)" srcset="plates/m/v-archive.svg"><img width="100%" src="plates/v-archive.svg" alt="Other engineering works."></picture>
-<a href="https://github.com/Sunless-LFL/FitCoach-Android"><picture><source media="(max-width: 700px)" srcset="plates/m/v-fitcoach-android.svg"><img width="100%" src="plates/v-fitcoach-android.svg" alt="Fitcoach-Android: Guided workouts on Android. JAVA · XML. TEAM PROJECT"></picture></a>
-<a href="https://github.com/Sunless-LFL/carpooling"><picture><source media="(max-width: 700px)" srcset="plates/m/v-carpooling.svg"><img width="100%" src="plates/v-carpooling.svg" alt="Carpooling: Trip search and atomic seat booking. PHP · LARAVEL."></picture></a>
 <a href="https://github.com/Sunless-LFL/ReConan"><picture><source media="(max-width: 700px)" srcset="plates/m/v-reconan.svg"><img width="100%" src="plates/v-reconan.svg" alt="Reconan: OSINT platform · contributed the Docker Compose setup. JAVA. FORK OF SBAI-YOUNESS/RECONAN"></picture></a>
 
 <picture><source media="(max-width: 700px)" srcset="plates/m/vii-chronicle.svg"><img width="100%" src="plates/vii-chronicle.svg" alt="Public GitHub activity over the last year drawn as a constellation: one point per day on seven weekday rings, active days as stars, with the latest public events. Refreshed daily from the GitHub API."></picture>

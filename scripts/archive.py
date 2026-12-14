@@ -691,9 +691,7 @@ def radial_char(cx, cy, r, deg, ch, size):
 # ---------------------------------------------------------------- IV · the archive (directory)
 
 ARCHIVE = [
-    ("IV·1", "FITCOACH-ANDROID", "Guided workouts on Android", "JAVA · XML", "TEAM PROJECT", "FitCoach-Android"),
-    ("IV·2", "CARPOOLING", "Trip search and atomic seat booking", "PHP · LARAVEL", "", "carpooling"),
-    ("IV·3", "RECONAN", "OSINT platform · contributed the Docker Compose setup", "JAVA",
+    ("IV·1", "RECONAN", "OSINT platform · contributed the Docker Compose setup", "JAVA",
      "FORK OF SBAI-YOUNESS/RECONAN", "ReConan"),
 ]
 
