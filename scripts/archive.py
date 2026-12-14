@@ -568,15 +568,16 @@ def plate_cipher(mobile=False):
         W, H, M = 1280, 720, 64
         cx, cy, r1, dr, fs = 400, 372, 84, 42, 12
     rings, css = [], []
-    period = 7.8  # seconds per turn of the fastest dial (0.3 s per symbol)
-    for k in range(MAX_LEN):           # k = 0 is the last character (fastest)
+    for k in range(MAX_LEN):           # k = 0 is the last character (innermost, fastest)
         r = r1 + k * dr
         glyphs = "".join(radial_char(cx, cy, r, -90 + i * 360 / 26, ch, fs) for i, ch in enumerate(CHARSET))
         rings.append(f'<circle cx="{cx}" cy="{cy}" r="{r + dr / 2:.1f}" fill="none" stroke="{CHAR}"/>'
                      f'<g class="d{k}">{glyphs}</g>')
-        css.append(f'.d{k}{{transform-origin:{cx}px {cy}px;animation:sr {period * 26 ** k:.1f}s steps(26) infinite reverse}}')
+    motion, mcss = cipher_motion(cx, cy, r1, dr, fs, mobile)
+    css.append(mcss)
     pointer = f'<path d="M{cx} {cy - r1 + 18}V{cy - r1 - (MAX_LEN - 1) * dr - 22}" stroke="{WHITE}" stroke-width="1.2" stroke-opacity=".8"/>'
     sl, scss = seal(cx, cy, r1 - 34, "c", inscription=False, horizon=1.3, weight=.8)
+    scss += f".rotc{{animation-duration:32s}}"
     hexrows = [digest[i:i + 16] for i in range(0, 64, 16)]
     if mobile:
         head = (text(M, 96, "III  —  THE CIPHER", 20, "g", 5) + text(M, 152, "PASSWORD SECURITY", 38, "w", 7)
@@ -596,14 +597,88 @@ def plate_cipher(mobile=False):
               + "".join(text(760, 420 + i * 24, " ".join(r[j:j + 4] for j in range(0, 16, 4)), 16, "w", 3) for i, r in enumerate(hexrows))
               + text(760, 540, f"Recovered at candidate {idx + 1:,} of the bijective", 14, "", 1)
               + text(760, 564, "base-26 enumeration. Dictionary phase in development.", 14, "", 1))
-        foot = (text(760, H - 72, "The dials turn as the search does: innermost fastest.", 11, "g", 1)
+        foot = (text(760, H - 72, "Illustrative motion: the dials show no live search.", 11, "g", 1)
                 + text(760, H - 40, "→ github.com/Sunless-LFL/password-security-analysis-tool", 13, "w", 1))
-    body = style("".join(css) + scss) + crops(W, H) + head + figs + "".join(rings) + pointer + sl + hx + foot
+    body = (style("".join(css) + scss) + crops(W, H) + head + figs + "".join(rings) + motion + pointer + sl
+            + hx + foot)
     save("iv-cipher.svg", W, H, "III, The Cipher: Password Security Analysis Tool",
          f"Password Security Analysis Tool in C++: exhaustive search over 26 lowercase symbols up to length 5 "
-         f"({space:,} candidates), compared by SHA-256. Five dials turn like the enumeration. "
+         f"({space:,} candidates), compared by SHA-256. Five letter dials turn at their own speeds, innermost "
+         f"fastest, and align now and then on the reading axis; the motion is illustrative, not a live search. "
          f"sha256 of '{SAMPLE}' is {digest}; it is candidate {idx + 1:,}. Dictionary phase in development.",
          body, mobile=mobile)
+
+
+def cipher_motion(cx, cy, r1, dr, fs, mobile):
+    """Illustrative motion for plate III; it shows no live search, count or speed.
+
+    The five dials turn continuously at their own speeds (innermost fastest,
+    alternating directions) on one 60 s cycle. Twice per cycle they ease into
+    alignment on the reading axis: on "aaaaa" and on the sample word. Every
+    keyframe value is a whole number of glyph steps and the cycle ends on a
+    whole number of turns, so the loop has no visible reset. Letters brighten
+    as they cross the reading axis; a hand sweeps, a clock ring turns and
+    pulses hop between the rings. New elements are invisible when not
+    animated, so reduced motion keeps the static plate.
+    """
+    rng = random.Random(3)
+    T, delay, step = 60, 7.0, 360 / 26
+    outer = r1 + (MAX_LEN - 1) * dr + dr / 2
+    ease = "cubic-bezier(.45,0,.55,1)"
+    css, out = [], []
+    lit = []
+    for k in range(MAX_LEN):
+        turns, sign = MAX_LEN - k, (1 if k % 2 == 0 else -1)
+        letter = SAMPLE[MAX_LEN - 1 - k]          # the outermost dial holds the first character
+        a = sign * turns * 360 - CHARSET.index(letter) * step   # the sample letter on the axis
+        b = sign * 2 * turns * 360                              # back to "a" on a whole turn
+        css.append(f"@keyframes c{k}{{0%,4%{{transform:rotate(0deg)}}46%,54%{{transform:rotate({a:.4f}deg)}}"
+                   f"96%,100%{{transform:rotate({b}deg)}}}}"
+                   f".d{k}{{transform-origin:{cx}px {cy}px;animation:c{k} {T}s {ease} infinite -{delay}s}}")
+        glyphs = "".join(radial_char(cx, cy, r1 + k * dr, -90 + i * step, ch, fs) for i, ch in enumerate(CHARSET))
+        lit.append(f'<g class="d{k}">{glyphs}</g>')
+    # Lit copies of the dials, seen only through a narrow window on the reading axis.
+    w = fs * 1.15
+    top, bottom = cy - outer, cy - r1 + dr / 2
+    out.append(f'<clipPath id="axis"><rect x="{cx - w / 2:.1f}" y="{top:.1f}" width="{w:.1f}" '
+               f'height="{bottom - top:.1f}"/></clipPath>')
+    out.append(f'<g class="lit" clip-path="url(#axis)" fill="{WHITE}">'
+               f'<rect x="{cx - w / 2:.1f}" y="{top:.1f}" width="{w:.1f}" height="{bottom - top:.1f}" '
+               f'fill="#000"/><g class="lw">{"".join(lit)}</g></g>')
+    css.append(".lit{opacity:0;animation:on 1s infinite}.lw text{fill:#fff}@keyframes on{0%,100%{opacity:1}}")
+    # The alignment glow: the reading window brightens while the dials hold.
+    out.append(f'<rect class="al" x="{cx - w / 2 - 3:.1f}" y="{top:.1f}" width="{w + 6:.1f}" '
+               f'height="{bottom - top:.1f}" fill="none" stroke="{SILVER}" stroke-width="1"/>')
+    css.append(f".al{{opacity:0;animation:al {T}s linear infinite -{delay}s}}"
+               "@keyframes al{0%,4%{opacity:.7}8%,42%{opacity:0}46%,54%{opacity:.9}58%,92%{opacity:0}96%,100%{opacity:.7}}")
+    # The clock ring around the seal turns; the hand sweeps with a fading trail.
+    rc = r1 - 24
+    ticks = "".join("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, rc, i * 6), *P(cx, cy, rc - (6 if i % 5 == 0 else 3), i * 6))
+                    for i in range(60))
+    out.append(f'<path class="ck" d="{ticks}" stroke="{SILVER}" stroke-width=".8"/>')
+    css.append(f".ck{{opacity:0;transform-origin:{cx}px {cy}px;animation:ck 48s linear infinite reverse}}"
+               "@keyframes ck{0%{opacity:.75;transform:rotate(0)}100%{opacity:.75;transform:rotate(360deg)}}")
+    trail = "".join(f'<path d="M{cx} {cy - rc + 8:.1f}V{cy - outer + 4:.1f}" stroke="{SILVER}" '
+                    f'stroke-width="{1.4 if i == 0 else 1}" stroke-opacity="{.85 * (1 - i / 7):.2f}" '
+                    f'transform="rotate({-i * 2.2:.1f} {cx} {cy})"/>' for i in range(7))
+    out.append(f'<g class="hd">{trail}</g>')
+    css.append(f".hd{{opacity:0;transform-origin:{cx}px {cy}px;animation:hd 12s linear infinite}}"
+               "@keyframes hd{0%{opacity:.6;transform:rotate(0)}100%{opacity:.6;transform:rotate(360deg)}}")
+    # Pulses hopping between neighbouring rings.
+    css.append("@keyframes hp{0%{stroke-dashoffset:14;opacity:1}38%{stroke-dashoffset:-1000;opacity:1}"
+               "39%,100%{stroke-dashoffset:-1000;opacity:0}}"
+               ".hp{opacity:0;stroke-dasharray:14 2000;animation:hp 5s linear infinite}")
+    for _ in range(18):
+        k = rng.randrange(MAX_LEN - 1)
+        ang = rng.choice([a for a in range(-80, 270, 7) if abs(a + 90) > 10])
+        ra, rb = r1 + k * dr + dr / 2, r1 + (k + 1) * dr + dr / 2
+        if rng.random() < .5:
+            ra, rb = rb, ra
+        d = "M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, ra, ang), *P(cx, cy, rb, ang))
+        out.append(f'<path class="hp" d="{d}" pathLength="1000" stroke="{WHITE}" stroke-width="{2.2 if mobile else 1.8}" '
+                   f'stroke-linecap="round" style="animation-duration:{rng.uniform(3, 7):.1f}s;'
+                   f'animation-delay:-{rng.uniform(0, 7):.1f}s"/>')
+    return "".join(out), "".join(css)
 
 
 def radial_char(cx, cy, r, deg, ch, size):
