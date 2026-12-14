@@ -323,6 +323,142 @@ def radial_label(cx, cy, r, deg, s, size, cls):
             f'transform="rotate({rot:.1f} {x:.1f} {y:.1f})">{s}</text>')
 
 
+HEAD = "#c9ced2"  # illustrative pulse heads: brighter than SILVER, never the detection white
+
+
+def watcher_network(cx, cy, R, rw, pa, ca, edges, hot, mobile):
+    """Illustrative multi-agent traffic for plate II. None of it is data.
+
+    Every node sends and receives: peer signals run between nodes of every kind
+    (reader to reader, shell to shell, across), and relays run node -> instrument
+    -> another node, the instrument flashing as it receives and redistributes.
+    A synchronized wave crosses the whole network now and then. Pulses are silver
+    with fading trails; the one white line (see plate_watcher) stays the only
+    real, CI-reproduced detection and no pulse travels it.
+
+    Negative delays put traffic in flight from the first frame. Every animated
+    element is invisible when not animated, so reduced motion shows the static
+    plate. Seeded, so the output is deterministic.
+    """
+    rng = random.Random(7)
+    names = list(pa) + list(ca)
+    ang = {**pa, **ca}
+    pts = {n: P(cx, cy, R, a) for n, a in ang.items()}
+    k = 1.45 if mobile else 1.0
+    f = lambda v: f"{v:.1f}"  # noqa: E731
+    out, css = [], []
+
+    # -- pathways (static, faint): peer chords and spokes to the instrument
+    def chord(a, b):
+        (x1, y1), (x2, y2) = pts[a], pts[b]
+        mid = (ang[a] + ang[b]) / 2 + (180 if abs(ang[a] - ang[b]) > 180 else 0)
+        qx, qy = P(cx, cy, R * rng.uniform(.28, .5), mid)
+        return f"M{f(x1)} {f(y1)}Q{f(qx)} {f(qy)} {f(x2)} {f(y2)}"
+
+    demo = set(DEMO)
+    pairs = []
+    for shift in (1,):  # a derangement: every node sends one peer signal and receives one
+        order = names[:]
+        rng.shuffle(order)
+        pairs += [(order[i], order[(i + shift) % len(order)]) for i in range(len(order))]
+    pairs = [(a, b) for a, b in pairs if {a, b} != demo]
+    chords = {(a, b): chord(a, b) for a, b in pairs}
+    spoke_in = {n: "M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, R - 4, ang[n]), *P(cx, cy, rw + 6, ang[n]))
+                for n in names}
+    spoke_out = {n: "M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, rw + 6, ang[n]), *P(cx, cy, R - 4, ang[n]))
+                 for n in names}
+    out.append(f'<path d="{"".join(chords.values())}" fill="none" stroke="{SILVER}" stroke-opacity=".1"/>')
+    out.append(f'<path d="{"".join(spoke_in.values())}" fill="none" stroke="{SILVER}" stroke-opacity=".07" '
+               f'stroke-dasharray="2 5"/>')
+
+    # -- one pulse: a bright head, a softer body and a long faint tail sharing one front
+    layers = (("pg", 30, 9, HEAD, .16), ("ph", 16, 3, HEAD, 1), ("pt", 220, 1.6, SILVER, .3))
+
+    def pulse(d, dur, delay, kf):
+        for cls, _, width, colour, op in layers:
+            out.append(f'<path class="{cls} {kf}" d="{d}" pathLength="1000" fill="none" stroke="{colour}" '
+                       f'stroke-opacity="{op}" stroke-width="{width * k:.1f}" stroke-linecap="round" '
+                       f'style="animation-duration:{dur:.1f}s;animation-delay:-{delay:.2f}s"/>')
+
+    def halo(n, cls, dur, delay, r=7):
+        x, y = pts[n]
+        out.append(f'<circle class="{cls}" cx="{f(x)}" cy="{f(y)}" r="{r * k:.1f}" fill="none" stroke="{HEAD}" '
+                   f'stroke-width="{1.1 * k:.1f}" style="animation-duration:{dur:.1f}s;animation-delay:-{delay:.2f}s"/>')
+
+    # Travel keyframes: the front moves from 0 to 1000 + tail over a share of the cycle,
+    # then every layer rests beyond the end of the path (invisible) until the next cycle.
+    def travel(name, start, stop):
+        rules = []
+        for cls, length, *_ in layers:
+            a, b = length, length - 1000 - layers[-1][1]
+            rules.append(f"@keyframes {name}-{cls}{{0%,{start}%{{stroke-dashoffset:{a};opacity:1}}"
+                         f"{stop}%,100%{{stroke-dashoffset:{b};opacity:1}}}}"
+                         f".{cls}.{name}{{animation-name:{name}-{cls}}}")
+        return "".join(rules)
+
+    arrive = lambda start, stop: start + (stop - start) * 1000 / (1000 + layers[-1][1])  # noqa: E731
+    css.append(".pg,.ph,.pb,.pt{opacity:0;animation-timing-function:linear;animation-iteration-count:infinite}"
+               + "".join(f".{c}{{stroke-dasharray:{n} 3000}}" for c, n, *_ in layers))
+
+    # Peer signals between nodes: send flash at the source, receive flash at the target.
+    css.append(travel("pp", 0, 62))
+    rx = arrive(0, 62)
+    css.append(f"@keyframes sx{{0%{{opacity:.95}}14%,100%{{opacity:0}}}}"
+               f"@keyframes rx{{0%,{rx - 4:.1f}%{{opacity:0}}{rx:.1f}%{{opacity:.95}}{rx + 14:.1f}%,100%{{opacity:0}}}}"
+               ".sx,.rx{opacity:0;animation:sx 9s ease-out infinite}.rx{animation-name:rx}")
+    for (a, b), d in chords.items():
+        dur, delay = rng.uniform(5.5, 9.5), rng.uniform(0, 9.5)
+        pulse(d, dur, delay, "pp")
+        halo(a, "sx", dur, delay)
+        halo(b, "rx", dur, delay, 9)
+
+    # Relays: node -> instrument (receive) -> processing flash -> another node (redistribute).
+    css.append(travel("ri", 0, 34) + travel("ro", 46, 80))
+    land, deliver = arrive(0, 34), arrive(46, 80)
+    css.append(f"@keyframes cf{{0%,{land - 2:.1f}%{{opacity:0}}{land + 1:.1f}%{{opacity:.9}}46%{{opacity:.5}}"
+               f"56%,100%{{opacity:0}}}}"
+               f"@keyframes dx{{0%,{deliver - 4:.1f}%{{opacity:0}}{deliver:.1f}%{{opacity:.95}}"
+               f"{deliver + 14:.1f}%,100%{{opacity:0}}}}"
+               ".cf,.dx{opacity:0;animation:cf 9s ease-out infinite}.dx{animation-name:dx}")
+    senders = names[:]
+    rng.shuffle(senders)
+    for i, a in enumerate(senders):
+        b = senders[(i + 5) % len(senders)]
+        dur, delay = rng.uniform(6.5, 10), rng.uniform(0, 10)
+        pulse(spoke_in[a], dur, delay, "ri")
+        pulse(spoke_out[b], dur, delay, "ro")
+        halo(a, "sx", dur, delay)
+        halo(b, "dx", dur, delay, 9)
+        out.append(f'<circle class="cf" cx="{cx}" cy="{cy}" r="{rw + 4 + (i % 3) * 3:.1f}" fill="none" '
+                   f'stroke="{HEAD}" stroke-width="{1.2 * k:.1f}" '
+                   f'style="animation-duration:{dur:.1f}s;animation-delay:-{delay:.2f}s"/>')
+
+    # The instrument processes: an arc turning inside the watch.
+    arc = 2 * math.pi * (rw - 14)
+    out.append(f'<circle class="pa" cx="{cx}" cy="{cy}" r="{rw - 14:.1f}" fill="none" stroke="{SILVER}" '
+               f'stroke-opacity=".5" stroke-width="{1.2 * k:.1f}" stroke-dasharray="{arc * .18:.1f} {arc:.1f}"/>')
+    css.append(f".pa{{opacity:0;transform-origin:{cx}px {cy}px;animation:pa 3.2s linear infinite}}"
+               "@keyframes pa{0%{opacity:.8;transform:rotate(0)}100%{opacity:.8;transform:rotate(360deg)}}")
+
+    # Synchronized wave: from the instrument across the network every 13 s, first at about 1.2 s;
+    # every node and every pathway answers as it passes.
+    wave_s, first = 13, 1.2
+    out.append(f'<circle class="wv" cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{HEAD}" '
+               f'stroke-width="{1.4 * k:.1f}" vector-effect="non-scaling-stroke"/>')
+    out.append(f'<path class="we" d="{"".join(chords.values())}{"".join(edges)}" fill="none" stroke="{SILVER}" '
+               f'stroke-width="{.9 * k:.1f}"/>')
+    out += [f'<circle class="wn" cx="{f(x)}" cy="{f(y)}" r="{11 * k:.1f}" fill="none" stroke="{HEAD}" '
+            f'stroke-width="{1.2 * k:.1f}"/>' for x, y in pts.values()]
+    timing = f"{wave_s}s ease-out infinite -{wave_s - first:.1f}s"
+    css.append(f".wv{{opacity:0;transform-origin:{cx}px {cy}px;animation:wv {timing}}}"
+               f".we,.wn{{opacity:0;animation:we {timing}}}.wn{{animation-name:wn}}"
+               "@keyframes wv{0%{transform:scale(.25);opacity:0}3%{opacity:.6}"
+               "16%{transform:scale(1);opacity:.45}24%{transform:scale(1.18);opacity:0}100%{opacity:0}}"
+               "@keyframes we{0%,6%{opacity:0}14%{opacity:.32}30%,100%{opacity:0}}"
+               "@keyframes wn{0%,13%{opacity:0}16%{opacity:.9}32%,100%{opacity:0}}")
+    return "".join(out), "".join(css)
+
+
 def plate_watcher(mobile=False):
     if mobile:
         W, H, M = 720, 1480, 48
@@ -352,18 +488,23 @@ def plate_watcher(mobile=False):
     marks = "".join("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, rw, i * 12 - 90), *P(cx, cy, rw - (7 if i % 5 == 0 else 3), i * 12 - 90))
                     for i in range(30))
     hand = f'<path class="hand" d="M{cx} {cy - rw + 9}V{cy - rw * .55}" stroke="{WHITE}" stroke-width="1.6"/>'
+    net, net_css = watcher_network(cx, cy, R, rw, pa, ca, edges, hot, mobile)
     css = (f'.hand{{transform-origin:{cx}px {cy}px;animation:sr 60s steps(30) infinite}}'
-           '.pl{stroke-dasharray:70 1000;animation:pl 6s cubic-bezier(.5,0,.5,1) infinite}'
-           '@keyframes pl{0%{stroke-dashoffset:70;opacity:0}10%{opacity:1}70%{stroke-dashoffset:-1000;opacity:1}71%,100%{opacity:0}}')
-    sl, scss = seal(cx, cy, rw * .5, "w", animate=False, inscription=False, horizon=1.9, weight=.7)
+           f'.mk{{transform-origin:{cx}px {cy}px;animation:sr 300s linear infinite reverse}}'
+           # The one white signal: the pair CI reproduces. It flares now and then, never constantly.
+           '.pl{stroke-dasharray:70 1000;opacity:0;animation:pl 17s cubic-bezier(.5,0,.5,1) infinite 3s}'
+           '@keyframes pl{0%{stroke-dashoffset:70;opacity:0}3%{opacity:1}28%{stroke-dashoffset:-1000;opacity:1}'
+           '29%,100%{opacity:0}}' + net_css)
+    sl, scss = seal(cx, cy, rw * .5, "w", animate=True, inscription=False, horizon=1.9, weight=.7)
     n = len(READERS) * len(CHILDREN)
     if mobile:
         head = (text(M, 96, "II  —  THE WATCHER", 20, "g", 5) + text(M, 152, "WIN32 PROCESS", 40, "w", 8)
                 + text(M, 200, "MONITOR", 40, "w", 8) + text(M, 242, "Process telemetry · C++17 · Win32 API", 22, "", 1))
         figs = (figure(232, 330, str(n), "pairs", 50, 18) + figure(452, 330, "2 s", "snapshot", 50, 18)
                 + figure(672, 330, str(RULE_CHECKS), "rule checks", 50, 18))
-        notes = lines_block(M, 1250, ["Readers above, shells below.", "A reader starting a shell raises",
-                                      "[ALERT][HIGH]. White: the pair CI", "reproduces live on Windows."], 22, 38)
+        notes = lines_block(M, 1218, ["Readers above, shells below.", "A reader starting a shell raises",
+                                      "[ALERT][HIGH]. White: the pair CI", "reproduces live on Windows.",
+                                      "Silver pulses are illustrative."], 22, 38)
         foot = text(M, H - 50, "→ github.com/Sunless-LFL/win32-process-monitor", 20, "w", 1)
     else:
         head = header(M, 128, "II", "THE WATCHER", "WIN32 PROCESS MONITOR", "Process telemetry  ·  C++17  ·  Win32 API", False)
@@ -373,20 +514,25 @@ def plate_watcher(mobile=False):
                                      "A document reader (above) starting a shell or",
                                      "script host (below) raises [ALERT][HIGH].",
                                      "", "White: the pair CI reproduces on a Windows",
-                                     "runner with a harmless helper process."], 14, 26)
+                                     "runner with a harmless helper process.",
+                                     "Silver pulses are illustrative, not detections."], 14, 26)
         foot = (text(M, H - 72, "The hand at the centre advances once per snapshot.", 11, "g", 1)
                 + text(M, H - 40, "→ github.com/Sunless-LFL/win32-process-monitor", 13, "w", 1))
     body = (style(css + scss) + crops(W, H) + head + figs + notes + foot
             + f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{CHAR}"/>'
             + f'<path d="{"".join(edges)}" fill="none" stroke="{SILVER}" stroke-opacity=".22"/>'
+            + net
             + f'<path d="{hot}" fill="none" stroke="{WHITE}" stroke-width="1.4"/>'
             + f'<path class="pl" d="{hot}" pathLength="1000" fill="none" stroke="#fff" stroke-width="3"/>'
             + nodes + labels
-            + f'<circle cx="{cx}" cy="{cy}" r="{rw + 3:.1f}" fill="#000"/><path d="{marks}" stroke="{SILVER}"/>' + hand + sl)
+            + f'<circle cx="{cx}" cy="{cy}" r="{rw + 3:.1f}" fill="#000"/><path class="mk" d="{marks}" stroke="{SILVER}"/>'
+            + hand + sl)
     save("iii-watcher.svg", W, H, "II, The Watcher: Win32 Process Monitor",
          f"Win32 Process Monitor in C++17. Rule 01 links {len(READERS)} document readers to {len(CHILDREN)} shells "
          f"and script hosts, {n} pairs; snapshots every 2 seconds; {RULE_CHECKS} rule checks. SumatraPDF.exe to "
-         "cmd.exe is highlighted: CI reproduces it live on Windows.", body, mobile=mobile)
+         "cmd.exe is highlighted in white: CI reproduces it live on Windows. The silver signals passing "
+         "between the nodes and through the central instrument, and the waves across the network, are "
+         "illustrative animation, not monitored activity or detections.", body, mobile=mobile)
 
 
 # ---------------------------------------------------------------- III · the cipher (password tool)
@@ -422,15 +568,16 @@ def plate_cipher(mobile=False):
         W, H, M = 1280, 720, 64
         cx, cy, r1, dr, fs = 400, 372, 84, 42, 12
     rings, css = [], []
-    period = 7.8  # seconds per turn of the fastest dial (0.3 s per symbol)
-    for k in range(MAX_LEN):           # k = 0 is the last character (fastest)
+    for k in range(MAX_LEN):           # k = 0 is the last character (innermost, fastest)
         r = r1 + k * dr
         glyphs = "".join(radial_char(cx, cy, r, -90 + i * 360 / 26, ch, fs) for i, ch in enumerate(CHARSET))
         rings.append(f'<circle cx="{cx}" cy="{cy}" r="{r + dr / 2:.1f}" fill="none" stroke="{CHAR}"/>'
                      f'<g class="d{k}">{glyphs}</g>')
-        css.append(f'.d{k}{{transform-origin:{cx}px {cy}px;animation:sr {period * 26 ** k:.1f}s steps(26) infinite reverse}}')
+    motion, mcss = cipher_motion(cx, cy, r1, dr, fs, mobile)
+    css.append(mcss)
     pointer = f'<path d="M{cx} {cy - r1 + 18}V{cy - r1 - (MAX_LEN - 1) * dr - 22}" stroke="{WHITE}" stroke-width="1.2" stroke-opacity=".8"/>'
     sl, scss = seal(cx, cy, r1 - 34, "c", inscription=False, horizon=1.3, weight=.8)
+    scss += f".rotc{{animation-duration:32s}}"
     hexrows = [digest[i:i + 16] for i in range(0, 64, 16)]
     if mobile:
         head = (text(M, 96, "III  —  THE CIPHER", 20, "g", 5) + text(M, 152, "PASSWORD SECURITY", 38, "w", 7)
@@ -440,7 +587,8 @@ def plate_cipher(mobile=False):
         hx = (text(M, 1030, f"sha256(\"{SAMPLE}\")", 20, "g", 1)
               + "".join(text(M, 1072 + i * 34, " ".join(r[j:j + 4] for j in range(0, 16, 4)), 24, "w", 2) for i, r in enumerate(hexrows))
               + text(M, 1232, f"recovered at candidate {idx + 1:,}", 22, "", 1)
-              + text(M, 1270, "dictionary phase: in development", 20, "g", 1))
+              + text(M, 1270, "dictionary phase: in development", 20, "g", 1)
+              + text(M, 1308, "illustrative motion: no live search", 20, "", 1))
         foot = text(M, H - 50, "→ …/password-security-analysis-tool", 22, "w", 1)
     else:
         head = header(760, 128, "III", "THE CIPHER", "PASSWORD ANALYSIS", "Exhaustive search  ·  SHA-256 (OpenSSL)  ·  C++", False)
@@ -450,14 +598,88 @@ def plate_cipher(mobile=False):
               + "".join(text(760, 420 + i * 24, " ".join(r[j:j + 4] for j in range(0, 16, 4)), 16, "w", 3) for i, r in enumerate(hexrows))
               + text(760, 540, f"Recovered at candidate {idx + 1:,} of the bijective", 14, "", 1)
               + text(760, 564, "base-26 enumeration. Dictionary phase in development.", 14, "", 1))
-        foot = (text(760, H - 72, "The dials turn as the search does: innermost fastest.", 11, "g", 1)
+        foot = (text(760, H - 72, "Illustrative motion: the dials show no live search.", 12, "", 1)
                 + text(760, H - 40, "→ github.com/Sunless-LFL/password-security-analysis-tool", 13, "w", 1))
-    body = style("".join(css) + scss) + crops(W, H) + head + figs + "".join(rings) + pointer + sl + hx + foot
+    body = (style("".join(css) + scss) + crops(W, H) + head + figs + "".join(rings) + motion + pointer + sl
+            + hx + foot)
     save("iv-cipher.svg", W, H, "III, The Cipher: Password Security Analysis Tool",
          f"Password Security Analysis Tool in C++: exhaustive search over 26 lowercase symbols up to length 5 "
-         f"({space:,} candidates), compared by SHA-256. Five dials turn like the enumeration. "
+         f"({space:,} candidates), compared by SHA-256. Five letter dials turn at their own speeds, innermost "
+         f"fastest, and align now and then on the reading axis; the motion is illustrative, not a live search. "
          f"sha256 of '{SAMPLE}' is {digest}; it is candidate {idx + 1:,}. Dictionary phase in development.",
          body, mobile=mobile)
+
+
+def cipher_motion(cx, cy, r1, dr, fs, mobile):
+    """Illustrative motion for plate III; it shows no live search, count or speed.
+
+    The five dials turn continuously at their own speeds (innermost fastest,
+    alternating directions) on one 60 s cycle. Twice per cycle they ease into
+    alignment on the reading axis: on "aaaaa" and on the sample word. Every
+    keyframe value is a whole number of glyph steps and the cycle ends on a
+    whole number of turns, so the loop has no visible reset. Letters brighten
+    as they cross the reading axis; a hand sweeps, a clock ring turns and
+    pulses hop between the rings. New elements are invisible when not
+    animated, so reduced motion keeps the static plate.
+    """
+    rng = random.Random(3)
+    T, delay, step = 60, 7.0, 360 / 26
+    outer = r1 + (MAX_LEN - 1) * dr + dr / 2
+    ease = "cubic-bezier(.45,0,.55,1)"
+    css, out = [], []
+    lit = []
+    for k in range(MAX_LEN):
+        turns, sign = MAX_LEN - k, (1 if k % 2 == 0 else -1)
+        letter = SAMPLE[MAX_LEN - 1 - k]          # the outermost dial holds the first character
+        a = sign * turns * 360 - CHARSET.index(letter) * step   # the sample letter on the axis
+        b = sign * 2 * turns * 360                              # back to "a" on a whole turn
+        css.append(f"@keyframes c{k}{{0%,4%{{transform:rotate(0deg)}}46%,54%{{transform:rotate({a:.4f}deg)}}"
+                   f"96%,100%{{transform:rotate({b}deg)}}}}"
+                   f".d{k}{{transform-origin:{cx}px {cy}px;animation:c{k} {T}s {ease} infinite -{delay}s}}")
+        glyphs = "".join(radial_char(cx, cy, r1 + k * dr, -90 + i * step, ch, fs) for i, ch in enumerate(CHARSET))
+        lit.append(f'<g class="d{k}">{glyphs}</g>')
+    # Lit copies of the dials, seen only through a narrow window on the reading axis.
+    w = fs * 1.15
+    top, bottom = cy - outer, cy - r1 + dr / 2
+    out.append(f'<clipPath id="axis"><rect x="{cx - w / 2:.1f}" y="{top:.1f}" width="{w:.1f}" '
+               f'height="{bottom - top:.1f}"/></clipPath>')
+    out.append(f'<g class="lit" clip-path="url(#axis)" fill="{WHITE}">'
+               f'<rect x="{cx - w / 2:.1f}" y="{top:.1f}" width="{w:.1f}" height="{bottom - top:.1f}" '
+               f'fill="#000"/><g class="lw">{"".join(lit)}</g></g>')
+    css.append(".lit{opacity:0;animation:on 1s infinite}.lw text{fill:#fff}@keyframes on{0%,100%{opacity:1}}")
+    # The alignment glow: the reading window brightens while the dials hold.
+    out.append(f'<rect class="al" x="{cx - w / 2 - 3:.1f}" y="{top:.1f}" width="{w + 6:.1f}" '
+               f'height="{bottom - top:.1f}" fill="none" stroke="{SILVER}" stroke-width="1"/>')
+    css.append(f".al{{opacity:0;animation:al {T}s linear infinite -{delay}s}}"
+               "@keyframes al{0%,4%{opacity:.7}8%,42%{opacity:0}46%,54%{opacity:.9}58%,92%{opacity:0}96%,100%{opacity:.7}}")
+    # The clock ring around the seal turns; the hand sweeps with a fading trail.
+    rc = r1 - 24
+    ticks = "".join("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, rc, i * 6), *P(cx, cy, rc - (6 if i % 5 == 0 else 3), i * 6))
+                    for i in range(60))
+    out.append(f'<path class="ck" d="{ticks}" stroke="{SILVER}" stroke-width=".8"/>')
+    css.append(f".ck{{opacity:0;transform-origin:{cx}px {cy}px;animation:ck 48s linear infinite reverse}}"
+               "@keyframes ck{0%{opacity:.75;transform:rotate(0)}100%{opacity:.75;transform:rotate(360deg)}}")
+    trail = "".join(f'<path d="M{cx} {cy - rc + 8:.1f}V{cy - outer + 4:.1f}" stroke="{SILVER}" '
+                    f'stroke-width="{1.4 if i == 0 else 1}" stroke-opacity="{.85 * (1 - i / 7):.2f}" '
+                    f'transform="rotate({-i * 2.2:.1f} {cx} {cy})"/>' for i in range(7))
+    out.append(f'<g class="hd">{trail}</g>')
+    css.append(f".hd{{opacity:0;transform-origin:{cx}px {cy}px;animation:hd 12s linear infinite}}"
+               "@keyframes hd{0%{opacity:.6;transform:rotate(0)}100%{opacity:.6;transform:rotate(360deg)}}")
+    # Pulses hopping between neighbouring rings.
+    css.append("@keyframes hp{0%{stroke-dashoffset:14;opacity:1}38%{stroke-dashoffset:-1000;opacity:1}"
+               "39%,100%{stroke-dashoffset:-1000;opacity:0}}"
+               ".hp{opacity:0;stroke-dasharray:14 2000;animation:hp 5s linear infinite}")
+    for _ in range(18):
+        k = rng.randrange(MAX_LEN - 1)
+        ang = rng.choice([a for a in range(-80, 270, 7) if abs(a + 90) > 10])
+        ra, rb = r1 + k * dr + dr / 2, r1 + (k + 1) * dr + dr / 2
+        if rng.random() < .5:
+            ra, rb = rb, ra
+        d = "M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, ra, ang), *P(cx, cy, rb, ang))
+        out.append(f'<path class="hp" d="{d}" pathLength="1000" stroke="{WHITE}" stroke-width="{2.2 if mobile else 1.8}" '
+                   f'stroke-linecap="round" style="animation-duration:{rng.uniform(3, 7):.1f}s;'
+                   f'animation-delay:-{rng.uniform(0, 7):.1f}s"/>')
+    return "".join(out), "".join(css)
 
 
 def radial_char(cx, cy, r, deg, ch, size):
