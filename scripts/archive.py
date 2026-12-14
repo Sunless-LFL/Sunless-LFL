@@ -323,48 +323,140 @@ def radial_label(cx, cy, r, deg, s, size, cls):
             f'transform="rotate({rot:.1f} {x:.1f} {y:.1f})">{s}</text>')
 
 
-def watcher_network(cx, cy, R, rw, pa, ca, edges, hot, mobile):
-    """Illustrative signal animation for plate II: silver pulses on the pathways,
-    nodes lighting in sequence, and spokes to the instrument at the centre.
+HEAD = "#c9ced2"  # illustrative pulse heads: brighter than SILVER, never the detection white
 
-    None of it is data. Only the white pair is real (see plate_watcher). Every
-    animated element is invisible when it is not animated, so reduced motion
-    leaves the static plate. Seeded, so the output stays deterministic.
+
+def watcher_network(cx, cy, R, rw, pa, ca, edges, hot, mobile):
+    """Illustrative multi-agent traffic for plate II. None of it is data.
+
+    Every node sends and receives: peer signals run between nodes of every kind
+    (reader to reader, shell to shell, across), and relays run node -> instrument
+    -> another node, the instrument flashing as it receives and redistributes.
+    A synchronized wave crosses the whole network now and then. Pulses are silver
+    with fading trails; the one white line (see plate_watcher) stays the only
+    real, CI-reproduced detection and no pulse travels it.
+
+    Negative delays put traffic in flight from the first frame. Every animated
+    element is invisible when not animated, so reduced motion shows the static
+    plate. Seeded, so the output is deterministic.
     """
-    rng = random.Random(2)
-    angles = list(pa.values()) + list(ca.values())
-    pts = [P(cx, cy, R, a) for a in angles]
-    w = 2.2 if mobile else 1.5
-    # Pathways: a ring through every node, and spokes in to the instrument.
-    ring = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
-    spokes = ["M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, R - 6, a), *P(cx, cy, rw + 8, a)) for a in angles]
-    rim = ["M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*pts[i], *pts[(i + 1) % len(pts)]) for i in range(len(pts))]
-    out = [f'<path d="{ring}" fill="none" stroke="{SILVER}" stroke-opacity=".10"/>',
-           f'<path d="{"".join(spokes)}" fill="none" stroke="{SILVER}" stroke-opacity=".07" stroke-dasharray="2 5"/>']
-    pulses = ([(d, "q", True) for d in rng.sample(edges, 18)] + [(d, "q", False) for d in rng.sample(rim, 6)]
-              + [(d, "r", False) for d in rng.sample(spokes, 8)])
-    for d, cls, trail in pulses:
-        timing = f"animation-duration:{rng.uniform(6, 16):.1f}s;animation-delay:-{rng.uniform(0, 16):.1f}s"
-        if rng.random() < .4:
-            timing += ";animation-direction:reverse"
-        if trail:
-            out.append(f'<path class="t" d="{d}" pathLength="1000" fill="none" stroke="{SILVER}" '
-                       f'stroke-width="{w * .8:.1f}" style="{timing}"/>')
-        out.append(f'<path class="{cls}" d="{d}" pathLength="1000" fill="none" stroke="{WHITE if cls == "r" else SILVER}" '
-                   f'stroke-width="{w * 1.3:.1f}" stroke-linecap="round" style="{timing}"/>')
-    # Nodes light one after another around the ring (14.4 s cycle).
-    step = 14.4 / len(pts)
-    out += [f'<circle class="nd" cx="{x:.1f}" cy="{y:.1f}" r="{10 if mobile else 8}" fill="none" stroke="{SILVER}" '
-            f'stroke-width="{w * .8:.1f}" style="animation-delay:{i * step:.2f}s"/>' for i, (x, y) in enumerate(pts)]
-    css = ('.q,.r,.t{opacity:0;animation:pq 9s linear infinite}'
-           '.q{stroke-dasharray:34 1000}.r{stroke-dasharray:50 1000;animation-name:pr}'
-           '.t{stroke-dasharray:150 1000;animation-name:pt}'
-           '@keyframes pq{0%{stroke-dashoffset:34;opacity:0}8%,86%{opacity:.9}100%{stroke-dashoffset:-1000;opacity:0}}'
-           '@keyframes pr{0%{stroke-dashoffset:50;opacity:0}8%,86%{opacity:.55}100%{stroke-dashoffset:-1000;opacity:0}}'
-           '@keyframes pt{0%{stroke-dashoffset:150;opacity:0}8%,86%{opacity:.22}100%{stroke-dashoffset:-884;opacity:0}}'
-           '.nd{opacity:0;animation:nd 14.4s ease-in-out infinite}'
-           '@keyframes nd{0%,100%{opacity:0}5%{opacity:.85}20%{opacity:0}}')
-    return "".join(out), css
+    rng = random.Random(7)
+    names = list(pa) + list(ca)
+    ang = {**pa, **ca}
+    pts = {n: P(cx, cy, R, a) for n, a in ang.items()}
+    k = 1.45 if mobile else 1.0
+    f = lambda v: f"{v:.1f}"  # noqa: E731
+    out, css = [], []
+
+    # -- pathways (static, faint): peer chords and spokes to the instrument
+    def chord(a, b):
+        (x1, y1), (x2, y2) = pts[a], pts[b]
+        mid = (ang[a] + ang[b]) / 2 + (180 if abs(ang[a] - ang[b]) > 180 else 0)
+        qx, qy = P(cx, cy, R * rng.uniform(.28, .5), mid)
+        return f"M{f(x1)} {f(y1)}Q{f(qx)} {f(qy)} {f(x2)} {f(y2)}"
+
+    demo = set(DEMO)
+    pairs = []
+    for shift in (1,):  # a derangement: every node sends one peer signal and receives one
+        order = names[:]
+        rng.shuffle(order)
+        pairs += [(order[i], order[(i + shift) % len(order)]) for i in range(len(order))]
+    pairs = [(a, b) for a, b in pairs if {a, b} != demo]
+    chords = {(a, b): chord(a, b) for a, b in pairs}
+    spoke_in = {n: "M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, R - 4, ang[n]), *P(cx, cy, rw + 6, ang[n]))
+                for n in names}
+    spoke_out = {n: "M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, rw + 6, ang[n]), *P(cx, cy, R - 4, ang[n]))
+                 for n in names}
+    out.append(f'<path d="{"".join(chords.values())}" fill="none" stroke="{SILVER}" stroke-opacity=".1"/>')
+    out.append(f'<path d="{"".join(spoke_in.values())}" fill="none" stroke="{SILVER}" stroke-opacity=".07" '
+               f'stroke-dasharray="2 5"/>')
+
+    # -- one pulse: a bright head, a softer body and a long faint tail sharing one front
+    layers = (("pg", 30, 9, HEAD, .16), ("ph", 16, 3, HEAD, 1), ("pt", 220, 1.6, SILVER, .3))
+
+    def pulse(d, dur, delay, kf):
+        for cls, _, width, colour, op in layers:
+            out.append(f'<path class="{cls} {kf}" d="{d}" pathLength="1000" fill="none" stroke="{colour}" '
+                       f'stroke-opacity="{op}" stroke-width="{width * k:.1f}" stroke-linecap="round" '
+                       f'style="animation-duration:{dur:.1f}s;animation-delay:-{delay:.2f}s"/>')
+
+    def halo(n, cls, dur, delay, r=7):
+        x, y = pts[n]
+        out.append(f'<circle class="{cls}" cx="{f(x)}" cy="{f(y)}" r="{r * k:.1f}" fill="none" stroke="{HEAD}" '
+                   f'stroke-width="{1.1 * k:.1f}" style="animation-duration:{dur:.1f}s;animation-delay:-{delay:.2f}s"/>')
+
+    # Travel keyframes: the front moves from 0 to 1000 + tail over a share of the cycle,
+    # then every layer rests beyond the end of the path (invisible) until the next cycle.
+    def travel(name, start, stop):
+        rules = []
+        for cls, length, *_ in layers:
+            a, b = length, length - 1000 - layers[-1][1]
+            rules.append(f"@keyframes {name}-{cls}{{0%,{start}%{{stroke-dashoffset:{a};opacity:1}}"
+                         f"{stop}%,100%{{stroke-dashoffset:{b};opacity:1}}}}"
+                         f".{cls}.{name}{{animation-name:{name}-{cls}}}")
+        return "".join(rules)
+
+    arrive = lambda start, stop: start + (stop - start) * 1000 / (1000 + layers[-1][1])  # noqa: E731
+    css.append(".pg,.ph,.pb,.pt{opacity:0;animation-timing-function:linear;animation-iteration-count:infinite}"
+               + "".join(f".{c}{{stroke-dasharray:{n} 3000}}" for c, n, *_ in layers))
+
+    # Peer signals between nodes: send flash at the source, receive flash at the target.
+    css.append(travel("pp", 0, 62))
+    rx = arrive(0, 62)
+    css.append(f"@keyframes sx{{0%{{opacity:.95}}14%,100%{{opacity:0}}}}"
+               f"@keyframes rx{{0%,{rx - 4:.1f}%{{opacity:0}}{rx:.1f}%{{opacity:.95}}{rx + 14:.1f}%,100%{{opacity:0}}}}"
+               ".sx,.rx{opacity:0;animation:sx 9s ease-out infinite}.rx{animation-name:rx}")
+    for (a, b), d in chords.items():
+        dur, delay = rng.uniform(5.5, 9.5), rng.uniform(0, 9.5)
+        pulse(d, dur, delay, "pp")
+        halo(a, "sx", dur, delay)
+        halo(b, "rx", dur, delay, 9)
+
+    # Relays: node -> instrument (receive) -> processing flash -> another node (redistribute).
+    css.append(travel("ri", 0, 34) + travel("ro", 46, 80))
+    land, deliver = arrive(0, 34), arrive(46, 80)
+    css.append(f"@keyframes cf{{0%,{land - 2:.1f}%{{opacity:0}}{land + 1:.1f}%{{opacity:.9}}46%{{opacity:.5}}"
+               f"56%,100%{{opacity:0}}}}"
+               f"@keyframes dx{{0%,{deliver - 4:.1f}%{{opacity:0}}{deliver:.1f}%{{opacity:.95}}"
+               f"{deliver + 14:.1f}%,100%{{opacity:0}}}}"
+               ".cf,.dx{opacity:0;animation:cf 9s ease-out infinite}.dx{animation-name:dx}")
+    senders = names[:]
+    rng.shuffle(senders)
+    for i, a in enumerate(senders):
+        b = senders[(i + 5) % len(senders)]
+        dur, delay = rng.uniform(6.5, 10), rng.uniform(0, 10)
+        pulse(spoke_in[a], dur, delay, "ri")
+        pulse(spoke_out[b], dur, delay, "ro")
+        halo(a, "sx", dur, delay)
+        halo(b, "dx", dur, delay, 9)
+        out.append(f'<circle class="cf" cx="{cx}" cy="{cy}" r="{rw + 4 + (i % 3) * 3:.1f}" fill="none" '
+                   f'stroke="{HEAD}" stroke-width="{1.2 * k:.1f}" '
+                   f'style="animation-duration:{dur:.1f}s;animation-delay:-{delay:.2f}s"/>')
+
+    # The instrument processes: an arc turning inside the watch.
+    arc = 2 * math.pi * (rw - 14)
+    out.append(f'<circle class="pa" cx="{cx}" cy="{cy}" r="{rw - 14:.1f}" fill="none" stroke="{SILVER}" '
+               f'stroke-opacity=".5" stroke-width="{1.2 * k:.1f}" stroke-dasharray="{arc * .18:.1f} {arc:.1f}"/>')
+    css.append(f".pa{{opacity:0;transform-origin:{cx}px {cy}px;animation:pa 3.2s linear infinite}}"
+               "@keyframes pa{0%{opacity:.8;transform:rotate(0)}100%{opacity:.8;transform:rotate(360deg)}}")
+
+    # Synchronized wave: from the instrument across the network every 13 s, first at about 1.2 s;
+    # every node and every pathway answers as it passes.
+    wave_s, first = 13, 1.2
+    out.append(f'<circle class="wv" cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{HEAD}" '
+               f'stroke-width="{1.4 * k:.1f}" vector-effect="non-scaling-stroke"/>')
+    out.append(f'<path class="we" d="{"".join(chords.values())}{"".join(edges)}" fill="none" stroke="{SILVER}" '
+               f'stroke-width="{.9 * k:.1f}"/>')
+    out += [f'<circle class="wn" cx="{f(x)}" cy="{f(y)}" r="{11 * k:.1f}" fill="none" stroke="{HEAD}" '
+            f'stroke-width="{1.2 * k:.1f}"/>' for x, y in pts.values()]
+    timing = f"{wave_s}s ease-out infinite -{wave_s - first:.1f}s"
+    css.append(f".wv{{opacity:0;transform-origin:{cx}px {cy}px;animation:wv {timing}}}"
+               f".we,.wn{{opacity:0;animation:we {timing}}}.wn{{animation-name:wn}}"
+               "@keyframes wv{0%{transform:scale(.25);opacity:0}3%{opacity:.6}"
+               "16%{transform:scale(1);opacity:.45}24%{transform:scale(1.18);opacity:0}100%{opacity:0}}"
+               "@keyframes we{0%,6%{opacity:0}14%{opacity:.32}30%,100%{opacity:0}}"
+               "@keyframes wn{0%,13%{opacity:0}16%{opacity:.9}32%,100%{opacity:0}}")
+    return "".join(out), "".join(css)
 
 
 def plate_watcher(mobile=False):
@@ -438,8 +530,9 @@ def plate_watcher(mobile=False):
     save("iii-watcher.svg", W, H, "II, The Watcher: Win32 Process Monitor",
          f"Win32 Process Monitor in C++17. Rule 01 links {len(READERS)} document readers to {len(CHILDREN)} shells "
          f"and script hosts, {n} pairs; snapshots every 2 seconds; {RULE_CHECKS} rule checks. SumatraPDF.exe to "
-         "cmd.exe is highlighted: CI reproduces it live on Windows. The silver pulses travelling the other "
-         "connections are illustrative animation, not monitored activity or detections.", body, mobile=mobile)
+         "cmd.exe is highlighted in white: CI reproduces it live on Windows. The silver signals passing "
+         "between the nodes and through the central instrument, and the waves across the network, are "
+         "illustrative animation, not monitored activity or detections.", body, mobile=mobile)
 
 
 # ---------------------------------------------------------------- III · the cipher (password tool)
