@@ -1,5 +1,5 @@
 {
- "end": "2026-12-13",
+ "end": "2026-12-14",
  "counts": [
   0,
   0,
@@ -365,9 +365,25 @@
   0,
   0,
   0,
-  54
+  54,
+  29
  ],
  "ledger": [
+  [
+   "2026-12-14",
+   "Sunless-LFL",
+   "opened #7  Watcher plate: animated signal network"
+  ],
+  [
+   "2026-12-14",
+   "nullbyte",
+   "opened #4  Detect repeated Windows logon failures; fix .gz suffix handling"
+  ],
+  [
+   "2026-12-13",
+   "Sunless-LFL",
+   "pushed to main"
+  ],
   [
    "2026-12-13",
    "Sunless-LFL",
@@ -376,22 +392,7 @@
   [
    "2026-12-13",
    "Sunless-LFL",
-   "opened #6  SUNLESS: The Black Archive"
-  ],
-  [
-   "2026-12-13",
-   "Sunless-LFL",
-   "merged #5  SUNLESS: The Absence \u2014 complete profile redesign"
-  ],
-  [
-   "2026-12-13",
-   "FitCoach-Android",
-   "merged #2  Check every workout prescription before building the APK"
-  ],
-  [
-   "2026-12-13",
-   "carpooling",
-   "merged #1  Make reservations and refunds atomic"
+   "pushed to portfolio/black-archive"
   ]
  ],
  "public": 7
