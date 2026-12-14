@@ -323,6 +323,50 @@ def radial_label(cx, cy, r, deg, s, size, cls):
             f'transform="rotate({rot:.1f} {x:.1f} {y:.1f})">{s}</text>')
 
 
+def watcher_network(cx, cy, R, rw, pa, ca, edges, hot, mobile):
+    """Illustrative signal animation for plate II: silver pulses on the pathways,
+    nodes lighting in sequence, and spokes to the instrument at the centre.
+
+    None of it is data. Only the white pair is real (see plate_watcher). Every
+    animated element is invisible when it is not animated, so reduced motion
+    leaves the static plate. Seeded, so the output stays deterministic.
+    """
+    rng = random.Random(2)
+    angles = list(pa.values()) + list(ca.values())
+    pts = [P(cx, cy, R, a) for a in angles]
+    w = 2.2 if mobile else 1.5
+    # Pathways: a ring through every node, and spokes in to the instrument.
+    ring = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
+    spokes = ["M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, R - 6, a), *P(cx, cy, rw + 8, a)) for a in angles]
+    rim = ["M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*pts[i], *pts[(i + 1) % len(pts)]) for i in range(len(pts))]
+    out = [f'<path d="{ring}" fill="none" stroke="{SILVER}" stroke-opacity=".10"/>',
+           f'<path d="{"".join(spokes)}" fill="none" stroke="{SILVER}" stroke-opacity=".07" stroke-dasharray="2 5"/>']
+    pulses = ([(d, "q", True) for d in rng.sample(edges, 18)] + [(d, "q", False) for d in rng.sample(rim, 6)]
+              + [(d, "r", False) for d in rng.sample(spokes, 8)])
+    for d, cls, trail in pulses:
+        timing = f"animation-duration:{rng.uniform(6, 16):.1f}s;animation-delay:-{rng.uniform(0, 16):.1f}s"
+        if rng.random() < .4:
+            timing += ";animation-direction:reverse"
+        if trail:
+            out.append(f'<path class="t" d="{d}" pathLength="1000" fill="none" stroke="{SILVER}" '
+                       f'stroke-width="{w * .8:.1f}" style="{timing}"/>')
+        out.append(f'<path class="{cls}" d="{d}" pathLength="1000" fill="none" stroke="{WHITE if cls == "r" else SILVER}" '
+                   f'stroke-width="{w * 1.3:.1f}" stroke-linecap="round" style="{timing}"/>')
+    # Nodes light one after another around the ring (14.4 s cycle).
+    step = 14.4 / len(pts)
+    out += [f'<circle class="nd" cx="{x:.1f}" cy="{y:.1f}" r="{10 if mobile else 8}" fill="none" stroke="{SILVER}" '
+            f'stroke-width="{w * .8:.1f}" style="animation-delay:{i * step:.2f}s"/>' for i, (x, y) in enumerate(pts)]
+    css = ('.q,.r,.t{opacity:0;animation:pq 9s linear infinite}'
+           '.q{stroke-dasharray:34 1000}.r{stroke-dasharray:50 1000;animation-name:pr}'
+           '.t{stroke-dasharray:150 1000;animation-name:pt}'
+           '@keyframes pq{0%{stroke-dashoffset:34;opacity:0}8%,86%{opacity:.9}100%{stroke-dashoffset:-1000;opacity:0}}'
+           '@keyframes pr{0%{stroke-dashoffset:50;opacity:0}8%,86%{opacity:.55}100%{stroke-dashoffset:-1000;opacity:0}}'
+           '@keyframes pt{0%{stroke-dashoffset:150;opacity:0}8%,86%{opacity:.22}100%{stroke-dashoffset:-884;opacity:0}}'
+           '.nd{opacity:0;animation:nd 14.4s ease-in-out infinite}'
+           '@keyframes nd{0%,100%{opacity:0}5%{opacity:.85}20%{opacity:0}}')
+    return "".join(out), css
+
+
 def plate_watcher(mobile=False):
     if mobile:
         W, H, M = 720, 1480, 48
@@ -352,18 +396,23 @@ def plate_watcher(mobile=False):
     marks = "".join("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*P(cx, cy, rw, i * 12 - 90), *P(cx, cy, rw - (7 if i % 5 == 0 else 3), i * 12 - 90))
                     for i in range(30))
     hand = f'<path class="hand" d="M{cx} {cy - rw + 9}V{cy - rw * .55}" stroke="{WHITE}" stroke-width="1.6"/>'
+    net, net_css = watcher_network(cx, cy, R, rw, pa, ca, edges, hot, mobile)
     css = (f'.hand{{transform-origin:{cx}px {cy}px;animation:sr 60s steps(30) infinite}}'
-           '.pl{stroke-dasharray:70 1000;animation:pl 6s cubic-bezier(.5,0,.5,1) infinite}'
-           '@keyframes pl{0%{stroke-dashoffset:70;opacity:0}10%{opacity:1}70%{stroke-dashoffset:-1000;opacity:1}71%,100%{opacity:0}}')
-    sl, scss = seal(cx, cy, rw * .5, "w", animate=False, inscription=False, horizon=1.9, weight=.7)
+           f'.mk{{transform-origin:{cx}px {cy}px;animation:sr 300s linear infinite reverse}}'
+           # The one white signal: the pair CI reproduces. It flares now and then, never constantly.
+           '.pl{stroke-dasharray:70 1000;opacity:0;animation:pl 17s cubic-bezier(.5,0,.5,1) infinite 3s}'
+           '@keyframes pl{0%{stroke-dashoffset:70;opacity:0}3%{opacity:1}28%{stroke-dashoffset:-1000;opacity:1}'
+           '29%,100%{opacity:0}}' + net_css)
+    sl, scss = seal(cx, cy, rw * .5, "w", animate=True, inscription=False, horizon=1.9, weight=.7)
     n = len(READERS) * len(CHILDREN)
     if mobile:
         head = (text(M, 96, "II  —  THE WATCHER", 20, "g", 5) + text(M, 152, "WIN32 PROCESS", 40, "w", 8)
                 + text(M, 200, "MONITOR", 40, "w", 8) + text(M, 242, "Process telemetry · C++17 · Win32 API", 22, "", 1))
         figs = (figure(232, 330, str(n), "pairs", 50, 18) + figure(452, 330, "2 s", "snapshot", 50, 18)
                 + figure(672, 330, str(RULE_CHECKS), "rule checks", 50, 18))
-        notes = lines_block(M, 1250, ["Readers above, shells below.", "A reader starting a shell raises",
-                                      "[ALERT][HIGH]. White: the pair CI", "reproduces live on Windows."], 22, 38)
+        notes = lines_block(M, 1218, ["Readers above, shells below.", "A reader starting a shell raises",
+                                      "[ALERT][HIGH]. White: the pair CI", "reproduces live on Windows.",
+                                      "Silver pulses are illustrative."], 22, 38)
         foot = text(M, H - 50, "→ github.com/Sunless-LFL/win32-process-monitor", 20, "w", 1)
     else:
         head = header(M, 128, "II", "THE WATCHER", "WIN32 PROCESS MONITOR", "Process telemetry  ·  C++17  ·  Win32 API", False)
@@ -373,20 +422,24 @@ def plate_watcher(mobile=False):
                                      "A document reader (above) starting a shell or",
                                      "script host (below) raises [ALERT][HIGH].",
                                      "", "White: the pair CI reproduces on a Windows",
-                                     "runner with a harmless helper process."], 14, 26)
+                                     "runner with a harmless helper process.",
+                                     "Silver pulses are illustrative, not detections."], 14, 26)
         foot = (text(M, H - 72, "The hand at the centre advances once per snapshot.", 11, "g", 1)
                 + text(M, H - 40, "→ github.com/Sunless-LFL/win32-process-monitor", 13, "w", 1))
     body = (style(css + scss) + crops(W, H) + head + figs + notes + foot
             + f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{CHAR}"/>'
             + f'<path d="{"".join(edges)}" fill="none" stroke="{SILVER}" stroke-opacity=".22"/>'
+            + net
             + f'<path d="{hot}" fill="none" stroke="{WHITE}" stroke-width="1.4"/>'
             + f'<path class="pl" d="{hot}" pathLength="1000" fill="none" stroke="#fff" stroke-width="3"/>'
             + nodes + labels
-            + f'<circle cx="{cx}" cy="{cy}" r="{rw + 3:.1f}" fill="#000"/><path d="{marks}" stroke="{SILVER}"/>' + hand + sl)
+            + f'<circle cx="{cx}" cy="{cy}" r="{rw + 3:.1f}" fill="#000"/><path class="mk" d="{marks}" stroke="{SILVER}"/>'
+            + hand + sl)
     save("iii-watcher.svg", W, H, "II, The Watcher: Win32 Process Monitor",
          f"Win32 Process Monitor in C++17. Rule 01 links {len(READERS)} document readers to {len(CHILDREN)} shells "
          f"and script hosts, {n} pairs; snapshots every 2 seconds; {RULE_CHECKS} rule checks. SumatraPDF.exe to "
-         "cmd.exe is highlighted: CI reproduces it live on Windows.", body, mobile=mobile)
+         "cmd.exe is highlighted: CI reproduces it live on Windows. The silver pulses travelling the other "
+         "connections are illustrative animation, not monitored activity or detections.", body, mobile=mobile)
 
 
 # ---------------------------------------------------------------- III · the cipher (password tool)
