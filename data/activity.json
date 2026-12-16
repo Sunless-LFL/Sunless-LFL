@@ -1,5 +1,5 @@
 {
- "end": "2026-12-14",
+ "end": "2026-12-16",
  "counts": [
   0,
   0,
@@ -366,33 +366,35 @@
   0,
   0,
   54,
-  29
+  41,
+  13,
+  0
  ],
  "ledger": [
   [
    "2026-12-14",
    "Sunless-LFL",
-   "opened #7  Watcher plate: animated signal network"
+   "pushed to main"
+  ],
+  [
+   "2026-12-14",
+   "Sunless-LFL",
+   "merged #7  Watcher plate: animated signal network"
   ],
   [
    "2026-12-14",
    "nullbyte",
-   "opened #4  Detect repeated Windows logon failures; fix .gz suffix handling"
+   "pushed to claude/windows-logon-bruteforce"
   ],
   [
-   "2026-12-13",
-   "Sunless-LFL",
-   "pushed to main"
+   "2026-12-14",
+   "win32-process-monitor",
+   "opened #5  Event-driven process telemetry, instance identity, rules files and JSON lines"
   ],
   [
-   "2026-12-13",
+   "2026-12-14",
    "Sunless-LFL",
-   "merged #6  SUNLESS: The Black Archive"
-  ],
-  [
-   "2026-12-13",
-   "Sunless-LFL",
-   "pushed to portfolio/black-archive"
+   "opened #7  Watcher plate: animated signal network"
   ]
  ],
  "public": 7
