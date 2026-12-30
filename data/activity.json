@@ -1,5 +1,5 @@
 {
- "end": "2026-12-29",
+ "end": "2026-12-30",
  "counts": [
   0,
   0,
@@ -367,9 +367,15 @@
   0,
   0,
   0,
+  1,
   0
  ],
  "ledger": [
+  [
+   "2026-12-29",
+   "FitCoach-Android",
+   "opened #7  Store the catalogue and training progress in SQLite"
+  ],
   [
    "2026-12-14",
    "Sunless-LFL",
@@ -389,11 +395,6 @@
    "2026-12-14",
    "win32-process-monitor",
    "pushed to claude/17-watcher-telemetry"
-  ],
-  [
-   "2026-12-14",
-   "win32-process-monitor",
-   "opened #5  Event-driven process telemetry, instance identity, rules files and JSON lines"
   ]
  ],
  "public": 7
